@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register – NGO Buddy</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+</head>
+<body class="auth-body">
+
+  <a href="index.html" class="auth-back">← Back to Home</a>
+
+  <div class="auth-layout">
+
+    <!-- LEFT PANEL -->
+    <div class="auth-left">
+      <div class="auth-left-content">
+        <a href="index.html" class="nav-logo auth-logo">
+          <span class="logo-icon">🤝</span>
+          <span class="logo-text">NGO<strong>Buddy</strong></span>
+        </a>
+        <h2>Join the movement.<br />Make <span class="gradient-text">real impact.</span></h2>
+        <p>Whether you're an NGO looking for support, a donor wanting to give, or a volunteer ready to act — this is your platform.</p>
+
+        <div class="auth-role-cards">
+          <div class="arc-card active" data-role="ngo">
+            <div class="arc-icon">🏢</div>
+            <div><strong>NGO</strong><span>Post needs, reach donors</span></div>
+          </div>
+          <div class="arc-card" data-role="donor">
+            <div class="arc-icon">💛</div>
+            <div><strong>Donor</strong><span>Find causes, give directly</span></div>
+          </div>
+          <div class="arc-card" data-role="volunteer">
+            <div class="arc-icon">🙋</div>
+            <div><strong>Volunteer</strong><span>Sign up, show up, help out</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT PANEL -->
+    <div class="auth-right">
+      <div class="auth-form-wrap">
+
+        <!-- Step Indicator -->
+        <div class="step-indicator">
+          <div class="si-step active" data-step="1">
+            <span class="si-num">1</span>
+            <span class="si-label">Choose Role</span>
+          </div>
+          <div class="si-line"></div>
+          <div class="si-step" data-step="2">
+            <span class="si-num">2</span>
+            <span class="si-label">Your Details</span>
+          </div>
+          <div class="si-line"></div>
+          <div class="si-step" data-step="3">
+            <span class="si-num">3</span>
+            <span class="si-label">Done!</span>
+          </div>
+        </div>
+
+        <!-- STEP 1: Role Selection -->
+        <div class="reg-step" id="step1">
+          <div class="auth-form-header">
+            <h3>Who are you?</h3>
+            <p>Already registered? <a href="login.html">Sign in</a></p>
+          </div>
+
+          <div class="reg-role-grid">
+            <button type="button" class="reg-role-card active" data-role="donor">
+              <div class="rrc-icon">💛</div>
+              <strong>Donor</strong>
+              <span>I want to donate money or resources to NGOs</span>
+              <div class="rrc-check">✓</div>
+            </button>
+            <button type="button" class="reg-role-card" data-role="volunteer">
+              <div class="rrc-icon">🙋</div>
+              <strong>Volunteer</strong>
+              <span>I want to offer my time and skills</span>
+              <div class="rrc-check">✓</div>
+            </button>
+            <button type="button" class="reg-role-card" data-role="ngo">
+              <div class="rrc-icon">🏢</div>
+              <strong>NGO</strong>
+              <span>I represent an NGO and want to post needs</span>
+              <div class="rrc-check">✓</div>
+            </button>
+          </div>
+
+          <button class="btn btn-primary btn-lg btn-full" id="nextStep1">
+            Continue →
+          </button>
+        </div>
+
+        <!-- STEP 2: Details -->
+        <div class="reg-step hidden" id="step2">
+          <div class="auth-form-header">
+            <h3>Create your account</h3>
+            <p>Fill in your details below</p>
+          </div>
+
+          <form class="auth-form" id="registerForm" novalidate>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="firstName">First Name</label>
+                <div class="input-wrap">
+                  <span class="input-icon">👤</span>
+                  <input type="text" id="firstName" placeholder="Rahul" required />
+                </div>
+                <span class="field-error" id="firstNameError"></span>
+              </div>
+              <div class="form-group">
+                <label for="lastName">Last Name</label>
+                <div class="input-wrap">
+                  <span class="input-icon">👤</span>
+                  <input type="text" id="lastName" placeholder="Mehta" />
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="regEmail">Email Address</label>
+              <div class="input-wrap">
+                <span class="input-icon">✉</span>
+                <input type="email" id="regEmail" placeholder="you@email.com" required />
+              </div>
+              <span class="field-error" id="regEmailError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <div class="input-wrap">
+                <span class="input-icon">📞</span>
+                <input type="tel" id="phone" placeholder="+91 98765 43210" />
+              </div>
+            </div>
+
+            <!-- NGO-specific -->
+            <div class="ngo-fields hidden" id="ngoFields">
+              <div class="form-group">
+                <label for="orgName">Organisation Name</label>
+                <div class="input-wrap">
+                  <span class="input-icon">🏢</span>
+                  <input type="text" id="orgName" placeholder="Asha Foundation" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="regNumber">NGO Registration Number</label>
+                <div class="input-wrap">
+                  <span class="input-icon">📄</span>
+                  <input type="text" id="regNumber" placeholder="NGO/2024/XXXXX" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="city">City / Location</label>
+                <div class="input-wrap">
+                  <span class="input-icon">📍</span>
+                  <input type="text" id="city" placeholder="Mumbai, Maharashtra" />
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="regPassword">Password</label>
+              <div class="input-wrap">
+                <span class="input-icon">🔒</span>
+                <input type="password" id="regPassword" placeholder="Min 8 characters" required />
+                <button type="button" class="toggle-pass" id="toggleRegPass" title="Show/hide">👁</button>
+              </div>
+              <span class="field-error" id="regPasswordError"></span>
+              <div class="password-strength" id="passStrength">
+                <div class="ps-bar"><div class="ps-fill" id="psFill"></div></div>
+                <span id="psLabel">Enter a password</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="checkbox-label">
+                <input type="checkbox" id="terms" required />
+                <span class="checkmark"></span>
+                I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+              </label>
+              <span class="field-error" id="termsError"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg btn-full" id="registerBtn">
+              <span class="btn-text">Create Account</span>
+              <span class="btn-loader hidden">Creating…</span>
+            </button>
+
+          </form>
+        </div>
+
+        <!-- STEP 3: Success -->
+        <div class="reg-step hidden" id="step3">
+          <div class="reg-success">
+            <div class="rs-icon">🎉</div>
+            <h3>You're all set!</h3>
+            <p>Welcome to NGO Buddy. Your account has been created successfully.</p>
+            <a href="needs-board.html" class="btn btn-primary btn-lg">🗂 Go to Needs Board</a>
+            <a href="login.html" class="btn btn-ghost">Sign In Instead</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+  <script src="js/auth.js"></script>
+</body>
+</html>

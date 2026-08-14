@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Needs Board – NGO Buddy</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/board.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* Hard overrides – no feather, no broken images */
+    .nav-logo {
+      display: flex !important;
+      align-items: center !important;
+      gap: 8px !important;
+      text-decoration: none !important;
+      white-space: nowrap !important;
+      color: #111827 !important;
+      font-size: 1.25rem !important;
+      font-weight: 700 !important;
+    }
+    .nav-logo strong { color: #4F46E5 !important; }
+    .nbc-org-avatar {
+      width: 36px; height: 36px;
+      border-radius: 8px;
+      display: flex !important;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      /* prevent browser from treating as img */
+      background-image: none !important;
+    }
+    .nbc-verified {
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: #4F46E5;
+      background: #EEF2FF;
+      padding: 2px 7px;
+      border-radius: 99px;
+      white-space: nowrap;
+      margin-left: auto;
+    }
+    .nbc-org span { font-size: 0.7rem; color: #9CA3AF; display: block; margin-top: 1px; }
+  </style>
+</head>
+<body class="board-body">
+
+<!-- ═══════════════════ NAVBAR ═══════════════════ -->
+<nav class="navbar scrolled" id="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="nav-logo">
+      <span>🤝</span>
+      <span>NGO<strong>Buddy</strong></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="needs-board.html" class="active-link">Browse Needs</a></li>
+      <li><a href="index.html#how-it-works">How It Works</a></li>
+      <li><a href="index.html#categories">Categories</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="login.html" class="btn btn-ghost">Log In</a>
+      <a href="register.html" class="btn btn-primary">Get Started</a>
+    </div>
+    <button class="hamburger" id="hamburger" onclick="toggleMobileNav()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ═══════════════════ HERO ═══════════════════ -->
+<section class="board-hero">
+  <div class="container">
+    <div class="bh-content">
+      <div class="bh-badge">
+        <span class="badge-dot"></span> Live — Updated Daily
+      </div>
+      <h1>Needs Board</h1>
+      <p>Browse verified needs from NGOs across India. Filter by category, urgency or location and take action today.</p>
+    </div>
+    <div class="bh-stats">
+      <div class="bh-stat"><span>142</span><label>Active Needs</label></div>
+      <div class="bh-stat"><span>89</span><label>NGOs</label></div>
+      <div class="bh-stat"><span>₹12L+</span><label>Raised</label></div>
+      <div class="bh-stat"><span>2.4k</span><label>Supporters</label></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ BOARD ═══════════════════ -->
+<section class="board-main">
+  <div class="container board-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="board-sidebar" id="boardSidebar">
+      <div class="sidebar-header">
+        <h4>Filters</h4>
+        <button class="clear-filters" onclick="clearAllFilters()">Clear all</button>
+      </div>
+
+      <div class="sb-section">
+        <label class="sb-label">Search</label>
+        <div class="sb-search">
+          <span style="position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:13px;pointer-events:none;">🔍</span>
+          <input type="text" id="searchInput" placeholder="Food, education, health…" oninput="runFilters()" />
+        </div>
+      </div>
+
+      <div class="sb-section">
+        <label class="sb-label">Category</label>
+        <div class="sb-checkboxes" id="catFilter">
+          <label class="sb-check"><input type="checkbox" value="food"        checked onchange="runFilters()" /><span>🍎 Food & Nutrition</span><em>38</em></label>
+          <label class="sb-check"><input type="checkbox" value="education"   checked onchange="runFilters()" /><span>📚 Education</span><em>24</em></label>
+          <label class="sb-check"><input type="checkbox" value="health"      checked onchange="runFilters()" /><span>🏥 Healthcare</span><em>19</em></label>
+          <label class="sb-check"><input type="checkbox" value="shelter"     checked onchange="runFilters()" /><span>🏠 Shelter</span><em>15</em></label>
+          <label class="sb-check"><input type="checkbox" value="environment" checked onchange="runFilters()" /><span>🌱 Environment</span><em>12</em></label>
+          <label class="sb-check"><input type="checkbox" value="women"       checked onchange="runFilters()" /><span>👩 Women</span><em>18</em></label>
+          <label class="sb-check"><input type="checkbox" value="children"    checked onchange="runFilters()" /><span>👶 Children</span><em>21</em></label>
+          <label class="sb-check"><input type="checkbox" value="disaster"    checked onchange="runFilters()" /><span>🆘 Disaster</span><em>9</em></label>
+        </div>
+      </div>
+
+      <div class="sb-section">
+        <label class="sb-label">Urgency Level</label>
+        <div class="sb-checkboxes" id="urgencyFilter">
+          <label class="sb-check"><input type="checkbox" value="urgent"   checked onchange="runFilters()" /><span class="urg-urgent">🔴 Urgent</span></label>
+          <label class="sb-check"><input type="checkbox" value="moderate" checked onchange="runFilters()" /><span class="urg-moderate">🟡 Moderate</span></label>
+          <label class="sb-check"><input type="checkbox" value="low"      checked onchange="runFilters()" /><span class="urg-low">🟢 Low</span></label>
+        </div>
+      </div>
+
+      <div class="sb-section">
+        <label class="sb-label">Need Type</label>
+        <div class="sb-checkboxes" id="typeFilter">
+          <label class="sb-check"><input type="checkbox" value="funds"      checked onchange="runFilters()" /><span>💰 Funds</span></label>
+          <label class="sb-check"><input type="checkbox" value="volunteers" checked onchange="runFilters()" /><span>🙋 Volunteers</span></label>
+          <label class="sb-check"><input type="checkbox" value="supplies"   checked onchange="runFilters()" /><span>📦 Supplies</span></label>
+        </div>
+      </div>
+
+      <div class="sb-section">
+        <label class="sb-label">Location</label>
+        <div class="sb-search">
+          <span style="position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:13px;pointer-events:none;">📍</span>
+          <input type="text" id="locationInput" placeholder="City or state…" oninput="runFilters()" />
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="board-content">
+
+      <!-- TOP BAR -->
+      <div class="board-topbar">
+        <div class="bt-left">
+          <span class="bt-count" id="resultCount">Showing <strong>9</strong> needs</span>
+        </div>
+        <div class="bt-right">
+          <div class="sort-wrap">
+            <label>Sort by:</label>
+            <select id="sortSelect" onchange="sortAndFilter()">
+              <option value="urgent">Most Urgent</option>
+              <option value="progress">Nearly Funded</option>
+              <option value="recent">Most Recent</option>
+            </select>
+          </div>
+          <div class="view-toggle">
+            <button class="vt-btn active" id="gridViewBtn" onclick="setView('grid')" title="Grid">⊞</button>
+            <button class="vt-btn" id="listViewBtn" onclick="setView('list')" title="List">≡</button>
+          </div>
+          <button class="mobile-filter-btn" onclick="openMobileSidebar()">⚙ Filters</button>
+        </div>
+      </div>
+
+      <!-- CARDS -->
+      <div class="needs-board-grid" id="needsBoardGrid">
+
+        <article class="nb-card" data-category="food" data-urgency="urgent" data-type="funds">
+          <div class="nbc-header">
+            <span class="nbc-cat food">🍎 Food</span>
+            <span class="nbc-urg urgent">🔴 Urgent</span>
+          </div>
+          <div class="nbc-org">
+            <div class="nbc-org-avatar" style="background:#FEF3C7;color:#D97706;">AF</div>
+            <div>
+              <strong>Asha Foundation</strong>
+              <span>📍 Mumbai, MH</span>
+            </div>
+            <span class="nbc-verified">✔ Verified</span>
+          </div>
+          <h3>Emergency Food Packets for Flood Victims</h3>
+          <p>5,000 food packets needed for families displaced by recent flooding in coastal Maharashtra.</p>
+          <div class="nbc-progress">
+            <div class="nbc-prog-labels"><span>₹1,20,000</span><span>of ₹2,00,000</span></div>
+            <div class="nbc-prog-bar"><div class="nbc-prog-fill" style="width:60%"></div></div>
+            <span class="nbc-pct">60% funded</span>
+          </div>
+          <div class="nbc-meta">
+            <span>👥 14 supporters</span>
+            <span>⏰ 3 days left</span>
+          </div>
+          <div class="nbc-actions">
+            <button class="btn btn-primary btn-sm" onclick="openModal('Emergency Food Packets for Flood Victims')">Donate Now</button>
+            <button class="btn btn-outline btn-sm nbc-save-btn" onclick="toggleSave(this)">🔖 Save</button>
+          </div>
+        </article>
+
+        <article class="nb-card" data-category="health" data-urgency="urgent" data-type="volunteers">
+          <div class="nbc-header">
+            <span class="nbc-cat health">🏥 Health</span>
+            <span class="nbc-urg urgent">🔴 Urgent</span>
+          </div>
+          <div class="nbc-org">
+            <div class="nbc-org-avatar" style="background:#D1FAE5;color:#065F46;">HF</div>
+            <div>
+              <strong>HealthFirst NGO</strong>
+              <span>📍 Pune, MH</span>
+            </div>
+            <span class="nbc-verified">✔ Verified</span>
+          </div>
+          <h3>Medical Volunteers for Rural Health Camp</h3>
+          <p>Seeking 10 medical professionals for a 2-day free health camp in Nashik district villages.</p>
+          <div class="nbc-progress">
+            <div class="nbc-prog-labels"><span>6 signed up</span><span>of 10 needed</span></div>
+            <div class="nbc-prog-bar"><div class="nbc-prog-fill" style="width:60%"></div></div>
+            <span class="nbc-pct">6/10 volunteers</span>
+          </div>
+          <div class="nbc-meta">
+            <span>👥 6 volunteers</span>
+            <span>⏰ 5 days left</span>
+          </div>
+          <div class="nbc-actions">
+            <button class="btn btn-primary btn-sm" onclick="openModal('Medical Volunteers for Rural Health Camp')">Volunteer</button>
+            <button class="btn btn-outline btn-sm nbc-save-btn" onclick="toggleSave(this)">🔖 Save</button>
+          </div>
+        </article>
+
+        <article class="nb-card" data-category="children" data-urgency="urgent" data-type="volunteers">
+          <div class="nbc-header">
+            <span class="nbc-cat children">👶 Children</span>
+            <span class="nbc-urg urgent">🔴 Urgent</span>
+          </div>
+          <div class="nbc-org">
+            <div class="nbc-org-avatar" style="background:#DBEAFE;color:#1D4ED8;">BV</div>
+            <div>
+              <strong>Bal Vikas Trust</strong>
+              <span>📍 Lucknow, UP</span>
+            </div>
+            <span class="nbc-verified">✔ Verified</span>
+          </div>
+          <h3>After-School Tutors for Slum Children</h3>
+          <p>Need 15 volunteer tutors to run evening coaching classes for 200+ children in Lucknow slums.</p>
+          <div class="nbc-progress">
+            <div class="nbc-prog-labels"><span>8 tutors</span><span>of 15 needed</span></div>
+            <div class="nbc-prog-bar"><div class="nbc-prog-fill" style="width:53%"></div></div>
+            <span class="nbc-pct">8/15 volunteers</span>
+          </div>
+          <div class="nbc-meta">
+            <span>👥 8 volunteers</span>
+            <span>⏰ 7 days left</span>
+          </div>
+          <div class="nbc-actions">
+            <button class="btn btn-primary btn-sm" onclick="openModal('After-School Tutors for Slum Children')">Volunteer</button>
+            <button class="btn btn-outline btn-sm nbc-save-btn" onclick="toggleSave(this)">🔖 Save</button>
+          </div>
+        </article>
+
+        <article class="nb-card" data-category="disaster" data-urgency="urgent" data-type="funds">
+          <div class="nbc-header">
+            <span class="nbc-cat disaster">🆘 Disaster</span>
+            <span class="nbc-urg urgent">🔴 Urgent</span>
+          </div>
+          <div class="nbc-org">
+            <div class="nbc-org-avatar" style="background:#FEE2E2;color:#B91C1C;">RR</div>
+            <div>
+              <strong>Rapid Relief India</strong>
+              <span>📍 Hyderabad, TS</span>
+            </div>
+            <span class="nbc-verified">✔ Verified</span>
+          </div>
+          <h3>Cyclone Relief Fund – Andhra Pradesh</h3>
+          <p>Emergency funds for 500 families affected by the recent cyclone along AP coastline.</p>
+          <div class="nbc-progress">
+            <div class="nbc-prog-labels"><span>₹2,10,000</span><span>of ₹5,00,000</span></div>
+            <div class="nbc-prog-bar"><div class="nbc-prog-fill" style="width:42%"></div></div>
+            <span class="nbc-pct">42% funded</span>
+          </div>
+          <div class="nbc-meta">
+            <span>👥 67 donors</span>
+            <span>⏰ 2 days left</span>
+          </div>
+          <div class="nbc-actions">
+            <button class="btn btn-primary btn-sm" onclick="openModal('Cyclone Relief Fund – Andhra Pradesh')">Donate Now</button>
+            <button class="btn btn-outline btn-sm nbc-save-btn" onclick="toggleSave(this)">🔖 Save</button>
+          </div>
+        </article>
+
+        <article class="nb-card" data-category="education" data-urgency="moderate" data-type="funds">
+          <div class="nbc-header">
+            <span class="nbc-cat education">📚 Education</span>
+            <span class="nbc-urg moderate">🟡 Moderate</span>
+          </div>
+          <div class="nbc-org">
+            <div class="nbc-org-avatar" style="background:#DBEAFE;color:#1D4ED8;">EI</div>
+            <div>
+              <strong>Educate India Trust</strong>
+              <span>📍 Delhi, DL</span>
+            </div>
+            <span class="nbc-verified">✔ Verified</span>
+          </div>
+          <h3>School Stationery Kits for 200 Children</h3>
+          <p>Underprivileged children need basic stationery, books and school bags for the new academic year.</p>
+          <div class="nbc-progress">
+            <div class="nbc-prog-labels"><span>₹45,000</span><span>of ₹80,000</span></div>
+            <div class="nbc-prog-bar"><div class="nbc-prog-fill" style="width:56%"></div></div>
+            <span class="nbc-pct">56% funded</span>
+          </div>
+          <div class="nbc-meta">
+            <span>👥 8 supporters</span>
+            <span>⏰ 12 days left</span>
+          </div>
+          <div class="nbc-actions">
+            <button class="btn btn-primary btn-sm" onclick="openModal('School Stationery Kits for 200 Children')">Donate Now</button>
+            <button class="btn btn-outline btn-sm nbc-save-btn" onclick="toggleSave(this)">🔖 Save</button>
+          </div>
+        </article>
+
+        <article class="nb-card" data-category="education" data-urgency="moderate" data-type="funds">
+          <div class="nbc-header">
+            <span class="nbc-cat education">📚 Education</span>
+            <span class="nbc-urg moderate">🟡 Moderate</span>
+          </div>
+          <div class="nbc-org">
+            <div class="nbc-org-avatar" style="background:#DBEAFE;color:#1D4ED8;">DD</div>
+            <div>
+              <strong>Digital Dreams</strong>
+              <span>📍 Bangalore, KA</span>
+            </div>
+            <span class="nbc-verified">✔ Verified</span>
+          </div>
+          <h3>Tablets for Online Learning Program</h3>
+          <p>50 tablets needed to run digital literacy programs for tribal children in Karnataka.</p>
+          <div class="nbc-progress">
+            <div class="nbc-prog-labels"><span>₹75,000</span><span>of ₹1,50,000</span></div>
+            <div class="nbc-prog-bar"><div class="nbc-prog-fill" style="width:50%"></div></div>
+            <span class="nbc-pct">50% funded</span>
+          </div>
+          <div class="nbc-meta">
+            <span>👥 5 donors</span>
+            <span>⏰ 18 days left</span>
+          </div>
+          <div class="nbc-actions">
+            <button class="btn btn-primary btn-sm" onclick="openModal('Tablets for Online Learning Program')">Donate Now</button>
+            <button class="btn btn-outline btn-sm nbc-save-btn" onclick="toggleSave(this)">🔖 Save</button>
+          </div>
+        </article>
+
+        <article class="nb-card" data-category="food" data-urgency="moderate" data-type="funds">
+          <div class="nbc-header">
+            <span class="nbc-cat food">🍎 Food</span>
+            <span class="nbc-urg moderate">🟡 Moderate</span>
+          </div>
+          <div class="nbc-org">
+            <div class="nbc-org-avatar" style="background:#FEF3C7;color:#D97706;">RB</div>
+            <div>
+              <strong>Roti Bank</strong>
+              <span>📍 Chennai, TN</span>
+            </div>
+            <span class="nbc-verified">✔ Verified</span>
+          </div>
+          <h3>Monthly Ration Kits for 300 Families</h3>
+          <p>Ration kits including rice, dal, oil and spices for 300 below-poverty-line families every month.</p>
+          <div class="nbc-progress">
+            <div class="nbc-prog-labels"><span>₹90,000</span><span>of ₹1,20,000</span></div>
+            <div class="nbc-prog-bar"><div class="nbc-prog-fill" style="width:75%"></div></div>
+            <span class="nbc-pct">75% funded</span>
+          </div>
+          <div class="nbc-meta">
+            <span>👥 31 donors</span>
+            <span>⏰ 8 days left</span>
+          </div>
+          <div class="nbc-actions">
+            <button class="btn btn-primary btn-sm" onclick="openModal('Monthly Ration Kits for 300 Families')">Donate</button>
+            <button class="btn btn-outline btn-sm nbc-save-btn" onclick="toggleSave(this)">🔖 Save</button>
+          </div>
+        </article>
+
+        <article class="nb-card" data-category="women" data-urgency="moderate" data-type="funds">
+          <div class="nbc-header">
+            <span class="nbc-cat women">👩 Women</span>
+            <span class="nbc-urg moderate">🟡 Moderate</span>
+          </div>
+          <div class="nbc-org">
+            <div class="nbc-org-avatar" style="background:#FCE7F3;color:#9D174D;">SW</div>
+            <div>
+              <strong>Shakti Women NGO</strong>
+              <span>📍 Jaipur, RJ</span>
+            </div>
+            <span class="nbc-verified">✔ Verified</span>
+          </div>
+          <h3>Sewing Machines for Women Entrepreneurs</h3>
+          <p>20 sewing machines to help rural women start tailoring businesses and achieve financial independence.</p>
+          <div class="nbc-progress">
+            <div class="nbc-prog-labels"><span>₹40,000</span><span>of ₹80,000</span></div>
+            <div class="nbc-prog-bar"><div class="nbc-prog-fill" style="width:50%"></div></div>
+            <span class="nbc-pct">50% funded</span>
+          </div>
+          <div class="nbc-meta">
+            <span>👥 18 donors</span>
+            <span>⏰ 15 days left</span>
+          </div>
+          <div class="nbc-actions">
+            <button class="btn btn-primary btn-sm" onclick="openModal('Sewing Machines for Women Entrepreneurs')">Donate Now</button>
+            <button class="btn btn-outline btn-sm nbc-save-btn" onclick="toggleSave(this)">🔖 Save</button>
+          </div>
+        </article>
+
+        <article class="nb-card" data-category="shelter" data-urgency="low" data-type="supplies">
+          <div class="nbc-header">
+            <span class="nbc-cat shelter">🏠 Shelter</span>
+            <span class="nbc-urg low">🟢 Low</span>
+          </div>
+          <div class="nbc-org">
+            <div class="nbc-org-avatar" style="background:#EDE9FE;color:#5B21B6;">WH</div>
+            <div>
+              <strong>Warm Hearts NGO</strong>
+              <span>📍 Shimla, HP</span>
+            </div>
+            <span class="nbc-verified">✔ Verified</span>
+          </div>
+          <h3>Blankets & Winter Clothing Drive</h3>
+          <p>Collecting blankets and warm clothes for homeless families ahead of winter in Himachal Pradesh.</p>
+          <div class="nbc-progress">
+            <div class="nbc-prog-labels"><span>₹32,000</span><span>of ₹60,000</span></div>
+            <div class="nbc-prog-bar"><div class="nbc-prog-fill" style="width:53%"></div></div>
+            <span class="nbc-pct">53% funded</span>
+          </div>
+          <div class="nbc-meta">
+            <span>👥 22 donors</span>
+            <span>⏰ 20 days left</span>
+          </div>
+          <div class="nbc-actions">
+            <button class="btn btn-primary btn-sm" onclick="openModal('Blankets & Winter Clothing Drive')">Donate</button>
+            <button class="btn btn-outline btn-sm nbc-save-btn" onclick="toggleSave(this)">🔖 Save</button>
+          </div>
+        </article>
+
+      </div><!-- /needs-board-grid -->
+
+      <!-- Empty state -->
+      <div id="boardEmpty" style="display:none; text-align:center; padding:4rem 2rem; background:#fff; border-radius:1rem; border:1px solid #E5E7EB; margin-top:1rem;">
+        <div style="font-size:3rem; margin-bottom:1rem;">🔍</div>
+        <h3 style="font-size:1.25rem; font-weight:700; color:#1F2937; margin-bottom:0.5rem;">No needs found</h3>
+        <p style="font-size:0.875rem; color:#9CA3AF; margin-bottom:1.5rem;">Try adjusting your filters or search term.</p>
+        <button class="btn btn-primary" onclick="clearAllFilters()">Reset Filters</button>
+      </div>
+
+      <!-- Pagination -->
+      <div class="board-pagination" style="margin-top:2rem;">
+        <button class="pag-btn" disabled>‹</button>
+        <button class="pag-btn active">1</button>
+        <button class="pag-btn">2</button>
+        <button class="pag-btn">3</button>
+        <span class="pag-dots">…</span>
+        <button class="pag-btn">12</button>
+        <button class="pag-btn">›</button>
+      </div>
+
+    </div><!-- /board-content -->
+  </div><!-- /board-layout -->
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     DONATION MODAL  — Money  OR  Physical Items
+     Completely self-contained. Zero external dependencies.
+════════════════════════════════════════════════════════════ -->
+<div id="donateModal"
+  style="display:none;position:fixed;inset:0;z-index:9999;
+         background:rgba(0,0,0,0.65);align-items:center;
+         justify-content:center;padding:1rem;">
+  <div id="modalBox"
+    style="background:#fff;border-radius:1.5rem;width:100%;max-width:520px;
+           max-height:92vh;overflow-y:auto;padding:2rem;position:relative;
+           box-shadow:0 30px 60px rgba(0,0,0,0.3);">
+
+    <!-- Close -->
+    <button onclick="closeModal()"
+      style="position:absolute;top:1rem;right:1rem;width:36px;height:36px;
+             border-radius:50%;border:2px solid #E5E7EB;background:#fff;
+             font-size:1.1rem;cursor:pointer;color:#374151;font-weight:900;
+             display:flex;align-items:center;justify-content:center;
+             z-index:10;line-height:1;padding:0;font-family:inherit;">✕</button>
+
+    <!-- Header -->
+    <div style="text-align:center;margin-bottom:1.25rem;padding-top:0.25rem;">
+      <div style="font-size:2.25rem;margin-bottom:0.4rem;">🤝</div>
+      <h3 style="font-size:1.4rem;font-weight:800;color:#111827;margin-bottom:0.2rem;">Support This Cause</h3>
+      <p id="modalTitle"
+        style="font-size:0.82rem;color:#6B7280;max-width:340px;margin:0 auto;line-height:1.5;"></p>
+    </div>
+
+    <!-- ── TAB SWITCHER ── -->
+    <div style="display:flex;background:#F3F4F6;border-radius:0.75rem;padding:4px;gap:4px;margin-bottom:1.5rem;">
+      <button id="tabMoneyBtn" onclick="switchTab('money')"
+        style="flex:1;padding:0.6rem;border:none;border-radius:0.6rem;font-size:0.875rem;
+               font-weight:700;cursor:pointer;font-family:inherit;transition:all .2s;
+               background:#fff;color:#4F46E5;box-shadow:0 1px 3px rgba(0,0,0,.1);">
+        💰 Donate Money
+      </button>
+      <button id="tabItemsBtn" onclick="switchTab('items')"
+        style="flex:1;padding:0.6rem;border:none;border-radius:0.6rem;font-size:0.875rem;
+               font-weight:700;cursor:pointer;font-family:inherit;transition:all .2s;
+               background:transparent;color:#6B7280;box-shadow:none;">
+        📦 Donate Items
+      </button>
+    </div>
+
+    <!-- ══════════════════════════════════
+         PANEL A — MONEY DONATION
+    ══════════════════════════════════ -->
+    <div id="panelMoney">
+
+      <!-- Preset amounts -->
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:0.5rem;margin-bottom:1rem;">
+        <button onclick="pickAmt(this,100)"  class="amt-pick">₹100</button>
+        <button onclick="pickAmt(this,500)"  class="amt-pick">₹500</button>
+        <button onclick="pickAmt(this,1000)" class="amt-pick amt-active">₹1,000</button>
+        <button onclick="pickAmt(this,5000)" class="amt-pick">₹5,000</button>
+      </div>
+
+      <div style="margin-bottom:1rem;">
+        <label class="fd-label">Custom Amount (₹)</label>
+        <div style="display:flex;align-items:center;border:1.5px solid #E5E7EB;border-radius:0.5rem;
+                    background:#F9FAFB;overflow:hidden;transition:border .2s;"
+          onfocusin="this.style.borderColor='#4F46E5'" onfocusout="this.style.borderColor='#E5E7EB'">
+          <span style="padding:0 0.75rem;font-weight:700;color:#6B7280;font-size:0.95rem;flex-shrink:0;">₹</span>
+          <input type="number" id="amtInput" value="1000" min="10"
+            style="flex:1;padding:0.7rem 0.5rem 0.7rem 0;border:none;outline:none;
+                   font-size:0.875rem;background:transparent;font-family:inherit;" />
+        </div>
+      </div>
+
+      <!-- Impact preview -->
+      <div id="impactPreview"
+        style="background:#EEF2FF;border:1px solid #C7D2FE;border-radius:0.75rem;
+               padding:0.75rem 1rem;margin-bottom:1rem;font-size:0.8rem;color:#3730A3;
+               display:flex;align-items:center;gap:0.5rem;">
+        <span style="font-size:1.1rem;">✨</span>
+        <span id="impactText">₹1,000 can feed a family of 4 for a week.</span>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-bottom:1rem;">
+        <div>
+          <label class="fd-label">Your Name</label>
+          <input type="text" id="donorName" placeholder="Rahul Mehta" class="fd-input" />
+        </div>
+        <div>
+          <label class="fd-label">Phone (optional)</label>
+          <input type="tel" id="donorPhone" placeholder="+91 98765 43210" class="fd-input" />
+        </div>
+      </div>
+
+      <div style="margin-bottom:1rem;">
+        <label class="fd-label">Email (for receipt)</label>
+        <input type="email" id="donorEmail" placeholder="rahul@email.com" class="fd-input" />
+      </div>
+
+      <div style="margin-bottom:1rem;">
+        <label class="fd-label">Message to NGO (optional)</label>
+        <textarea id="donorMsg" placeholder="e.g. Wishing you all the best in your mission…" rows="2"
+          style="width:100%;padding:0.7rem 1rem;border:1.5px solid #E5E7EB;border-radius:0.5rem;
+                 font-size:0.875rem;outline:none;font-family:inherit;background:#F9FAFB;
+                 resize:none;line-height:1.5;transition:border .2s;"
+          onfocus="this.style.borderColor='#4F46E5'" onblur="this.style.borderColor='#E5E7EB'"></textarea>
+      </div>
+
+      <label style="display:flex;align-items:center;gap:0.5rem;font-size:0.8rem;
+                    color:#6B7280;margin-bottom:1.5rem;cursor:pointer;">
+        <input type="checkbox" id="anonymous" style="width:15px;height:15px;accent-color:#4F46E5;" />
+        Donate anonymously
+      </label>
+
+      <button id="confirmMoneyBtn" onclick="confirmMoney()"
+        style="width:100%;padding:0.875rem;background:#4F46E5;color:#fff;border:none;
+               border-radius:0.75rem;font-size:1rem;font-weight:700;cursor:pointer;
+               font-family:inherit;transition:background .2s;">
+        ♥ Confirm Donation
+      </button>
+      <p style="text-align:center;font-size:0.68rem;color:#9CA3AF;margin-top:0.6rem;">
+        🔒 Secured by SSL · 80G Tax Benefit Available
+      </p>
+    </div>
+
+    <!-- ══════════════════════════════════
+         PANEL B — PHYSICAL ITEMS
+    ══════════════════════════════════ -->
+    <div id="panelItems" style="display:none;">
+
+      <p style="font-size:0.82rem;color:#6B7280;margin-bottom:1rem;line-height:1.6;">
+        Select the items you'd like to donate. The NGO will contact you to arrange pickup or delivery.
+      </p>
+
+      <!-- Item categories -->
+      <div style="margin-bottom:1.25rem;">
+        <label class="fd-label">Item Category</label>
+        <div style="display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:0.4rem;" id="itemCatGrid">
+          <button onclick="pickCategory(this,'food')"      class="cat-chip cat-active">🍎 Food</button>
+          <button onclick="pickCategory(this,'education')" class="cat-chip">📚 Education</button>
+          <button onclick="pickCategory(this,'clothes')"   class="cat-chip">👕 Clothes</button>
+          <button onclick="pickCategory(this,'health')"    class="cat-chip">💊 Health</button>
+          <button onclick="pickCategory(this,'shelter')"   class="cat-chip">🏠 Shelter</button>
+          <button onclick="pickCategory(this,'toys')"      class="cat-chip">🧸 Toys</button>
+          <button onclick="pickCategory(this,'other')"     class="cat-chip">📦 Other</button>
+        </div>
+      </div>
+
+      <!-- Dynamic item checklist — changes by category -->
+      <div style="margin-bottom:1.25rem;">
+        <label class="fd-label">Select Items <span style="font-weight:400;color:#9CA3AF;">(check all you can donate)</span></label>
+        <div id="itemChecklist"
+          style="display:grid;grid-template-columns:1fr 1fr;gap:0.4rem;margin-top:0.5rem;
+                 max-height:180px;overflow-y:auto;padding-right:4px;">
+          <!-- populated by JS -->
+        </div>
+      </div>
+
+      <!-- Quantity -->
+      <div style="margin-bottom:1rem;">
+        <label class="fd-label">Approximate Quantity / Details</label>
+        <input type="text" id="itemQty" placeholder="e.g. 10 notebooks, 5 school bags…" class="fd-input" />
+      </div>
+
+      <!-- Condition -->
+      <div style="margin-bottom:1rem;">
+        <label class="fd-label">Item Condition</label>
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.4rem;">
+          <label class="cond-chip"><input type="radio" name="condition" value="new" checked style="accent-color:#4F46E5;" /> Brand New</label>
+          <label class="cond-chip"><input type="radio" name="condition" value="like-new" style="accent-color:#4F46E5;" /> Like New</label>
+          <label class="cond-chip"><input type="radio" name="condition" value="good" style="accent-color:#4F46E5;" /> Good</label>
+          <label class="cond-chip"><input type="radio" name="condition" value="fair" style="accent-color:#4F46E5;" /> Fair</label>
+        </div>
+      </div>
+
+      <!-- Delivery preference -->
+      <div style="margin-bottom:1rem;">
+        <label class="fd-label">How will you send items?</label>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;margin-top:0.4rem;">
+          <button onclick="pickDelivery(this,'dropoff')" class="del-btn del-active">
+            🏠 I'll drop off
+          </button>
+          <button onclick="pickDelivery(this,'courier')" class="del-btn">
+            📦 I'll courier
+          </button>
+          <button onclick="pickDelivery(this,'pickup')" class="del-btn">
+            🚗 NGO to pick up
+          </button>
+          <button onclick="pickDelivery(this,'event')" class="del-btn">
+            📅 At a drive event
+          </button>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-bottom:1rem;">
+        <div>
+          <label class="fd-label">Your Name</label>
+          <input type="text" id="itemDonorName" placeholder="Priya Sharma" class="fd-input" />
+        </div>
+        <div>
+          <label class="fd-label">Phone</label>
+          <input type="tel" id="itemDonorPhone" placeholder="+91 99999 00000" class="fd-input" />
+        </div>
+      </div>
+
+      <div style="margin-bottom:1rem;">
+        <label class="fd-label">Your City / Area</label>
+        <input type="text" id="itemDonorCity" placeholder="Andheri West, Mumbai" class="fd-input" />
+      </div>
+
+      <div style="margin-bottom:1.5rem;">
+        <label class="fd-label">Additional Notes (optional)</label>
+        <textarea id="itemNotes" placeholder="Any other details about the items or pickup preference…" rows="2"
+          style="width:100%;padding:0.7rem 1rem;border:1.5px solid #E5E7EB;border-radius:0.5rem;
+                 font-size:0.875rem;outline:none;font-family:inherit;background:#F9FAFB;
+                 resize:none;line-height:1.5;transition:border .2s;"
+          onfocus="this.style.borderColor='#4F46E5'" onblur="this.style.borderColor='#E5E7EB'"></textarea>
+      </div>
+
+      <button id="confirmItemsBtn" onclick="confirmItems()"
+        style="width:100%;padding:0.875rem;background:#059669;color:#fff;border:none;
+               border-radius:0.75rem;font-size:1rem;font-weight:700;cursor:pointer;
+               font-family:inherit;transition:background .2s;">
+        📦 Submit Item Donation
+      </button>
+      <p style="text-align:center;font-size:0.68rem;color:#9CA3AF;margin-top:0.6rem;">
+        The NGO will reach out within 24 hours to coordinate collection.
+      </p>
+    </div>
+
+    <!-- ── SUCCESS SCREEN (shared) ── -->
+    <div id="panelSuccess" style="display:none;text-align:center;padding:1.5rem 0;">
+      <div style="font-size:4rem;margin-bottom:0.75rem;" id="successEmoji">🎉</div>
+      <h3 style="font-size:1.5rem;font-weight:800;color:#111827;margin-bottom:0.5rem;" id="successHeading">
+        Thank You!
+      </h3>
+      <p style="font-size:0.875rem;color:#6B7280;max-width:300px;margin:0 auto 1.5rem;" id="successMsg">
+        Your donation has been confirmed.
+      </p>
+      <button onclick="closeModal()"
+        style="padding:0.75rem 2rem;background:#4F46E5;color:#fff;border:none;
+               border-radius:0.75rem;font-size:0.95rem;font-weight:700;
+               cursor:pointer;font-family:inherit;">
+        Done ✓
+      </button>
+    </div>
+
+  </div><!-- /modalBox -->
+</div><!-- /donateModal -->
+
+<!-- ── MODAL STYLES ── -->
+<style>
+  .fd-label {
+    display: block;
+    font-size: 0.825rem;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 0.35rem;
+  }
+  .fd-input {
+    width: 100%;
+    padding: 0.65rem 0.9rem;
+    border: 1.5px solid #E5E7EB;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    outline: none;
+    font-family: inherit;
+    background: #F9FAFB;
+    transition: border .2s;
+    box-sizing: border-box;
+  }
+  .fd-input:focus { border-color: #4F46E5; background: #fff; }
+
+  /* Amount preset buttons */
+  .amt-pick {
+    padding: 0.6rem;
+    border: 2px solid #E5E7EB;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    cursor: pointer;
+    background: #fff;
+    color: #374151;
+    font-family: inherit;
+    transition: all .15s;
+  }
+  .amt-pick:hover  { border-color: #4F46E5; color: #4F46E5; }
+  .amt-active      { background: #4F46E5 !important; border-color: #4F46E5 !important; color: #fff !important; }
+
+  /* Item category chips */
+  .cat-chip {
+    padding: 0.4rem 0.85rem;
+    border: 2px solid #E5E7EB;
+    border-radius: 99px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    background: #fff;
+    color: #374151;
+    font-family: inherit;
+    transition: all .15s;
+  }
+  .cat-chip:hover  { border-color: #4F46E5; color: #4F46E5; }
+  .cat-active      { background: #4F46E5 !important; border-color: #4F46E5 !important; color: #fff !important; }
+
+  /* Item checklist rows */
+  .item-check-row {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.5rem;
+    border: 1.5px solid #E5E7EB;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #374151;
+    background: #fff;
+    transition: all .15s;
+    user-select: none;
+  }
+  .item-check-row:hover  { border-color: #4F46E5; background: #EEF2FF; }
+  .item-check-row.ticked { border-color: #4F46E5; background: #EEF2FF; color: #4338CA; font-weight: 700; }
+
+  /* Condition chips */
+  .cond-chip {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0.8rem;
+    border: 1.5px solid #E5E7EB;
+    border-radius: 99px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    background: #fff;
+    color: #374151;
+    transition: all .15s;
+  }
+  .cond-chip:has(input:checked) { border-color: #4F46E5; background: #EEF2FF; color: #3730A3; }
+
+  /* Delivery buttons */
+  .del-btn {
+    padding: 0.6rem 0.5rem;
+    border: 2px solid #E5E7EB;
+    border-radius: 0.6rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    background: #fff;
+    color: #374151;
+    font-family: inherit;
+    transition: all .15s;
+  }
+  .del-btn:hover  { border-color: #059669; color: #059669; }
+  .del-active     { background: #059669 !important; border-color: #059669 !important; color: #fff !important; }
+
+  /* Scrollbar for checklist */
+  #itemChecklist::-webkit-scrollbar { width: 4px; }
+  #itemChecklist::-webkit-scrollbar-track { background: #F3F4F6; border-radius: 4px; }
+  #itemChecklist::-webkit-scrollbar-thumb { background: #D1D5DB; border-radius: 4px; }
+</style>
+
+<script>
+// ═══════════════════════════════════════════════════════════
+// ALL PAGE LOGIC — inline, zero external dependencies
+// ═══════════════════════════════════════════════════════════
+
+/* ── NAVBAR SCROLL ── */
+window.addEventListener('scroll', function() {
+  var nav = document.getElementById('navbar');
+  if (nav) nav.classList.toggle('scrolled', window.scrollY > 10);
+});
+
+/* ── MOBILE NAV ── */
+function toggleMobileNav() {
+  var links = document.getElementById('navLinks');
+  var ham   = document.getElementById('hamburger');
+  if (!links) return;
+  var isOpen = links.classList.toggle('open');
+  if (ham) ham.classList.toggle('open', isOpen);
+  document.body.style.overflow = isOpen ? 'hidden' : '';
+}
+
+/* ── MOBILE SIDEBAR ── */
+function openMobileSidebar() {
+  var sb = document.getElementById('boardSidebar');
+  if (sb) { sb.classList.add('open'); document.body.style.overflow = 'hidden'; }
+}
+
+/* ── FILTERS ── */
+function getChecked(id) {
+  return Array.from(document.querySelectorAll('#' + id + ' input:checked')).map(function(c) { return c.value; });
+}
+
+function runFilters() {
+  var search   = (document.getElementById('searchInput')   || { value: '' }).value;
+  var location = (document.getElementById('locationInput') || { value: '' }).value;
+  var cats  = getChecked('catFilter');
+  var urgs  = getChecked('urgencyFilter');
+  var types = getChecked('typeFilter');
+  var cards = document.querySelectorAll('#needsBoardGrid .nb-card');
+  var visible = 0;
+
+  cards.forEach(function(card) {
+    var cat  = card.dataset.category || '';
+    var urg  = card.dataset.urgency  || '';
+    var type = card.dataset.type     || '';
+    var text = card.textContent.toLowerCase();
+    var locEl = card.querySelector('.nbc-org span');
+    var loc  = locEl ? locEl.textContent.toLowerCase() : '';
+
+    var show = (!cats.length  || cats.includes(cat))
+            && (!urgs.length  || urgs.includes(urg))
+            && (!types.length || types.includes(type))
+            && (!search.trim()   || text.includes(search.toLowerCase()))
+            && (!location.trim() || loc.includes(location.toLowerCase()));
+
+    card.style.display = show ? '' : 'none';
+    if (show) visible++;
+  });
+
+  var rc = document.getElementById('resultCount');
+  if (rc) rc.innerHTML = 'Showing <strong>' + visible + '</strong> need' + (visible !== 1 ? 's' : '');
+
+  var empty = document.getElementById('boardEmpty');
+  var grid  = document.getElementById('needsBoardGrid');
+  if (empty) empty.style.display = visible === 0 ? 'block' : 'none';
+  if (grid)  grid.style.display  = visible === 0 ? 'none'  : '';
+}
+
+function clearAllFilters() {
+  document.querySelectorAll('#catFilter input, #urgencyFilter input, #typeFilter input')
+    .forEach(function(cb) { cb.checked = true; });
+  ['searchInput', 'locationInput'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  runFilters();
+}
+
+function sortAndFilter() {
+  var val  = (document.getElementById('sortSelect') || { value: 'urgent' }).value;
+  var grid = document.getElementById('needsBoardGrid');
+  if (!grid) return;
+  var cards = Array.from(grid.querySelectorAll('.nb-card'));
+  var order = { urgent: 0, moderate: 1, low: 2 };
+  cards.sort(function(a, b) {
+    if (val === 'urgent')   return (order[a.dataset.urgency] || 3) - (order[b.dataset.urgency] || 3);
+    if (val === 'progress') {
+      var fa = a.querySelector('.nbc-prog-fill'), fb = b.querySelector('.nbc-prog-fill');
+      return (parseInt((fb || { style: { width: '0' } }).style.width) || 0)
+           - (parseInt((fa || { style: { width: '0' } }).style.width) || 0);
+    }
+    return 0;
+  });
+  cards.forEach(function(c) { grid.appendChild(c); });
+  runFilters();
+}
+
+/* ── VIEW TOGGLE ── */
+function setView(mode) {
+  var grid = document.getElementById('needsBoardGrid');
+  var gBtn = document.getElementById('gridViewBtn');
+  var lBtn = document.getElementById('listViewBtn');
+  if (!grid) return;
+  if (mode === 'list') {
+    grid.classList.add('list-view');
+    if (lBtn) lBtn.classList.add('active');
+    if (gBtn) gBtn.classList.remove('active');
+  } else {
+    grid.classList.remove('list-view');
+    if (gBtn) gBtn.classList.add('active');
+    if (lBtn) lBtn.classList.remove('active');
+  }
+}
+
+/* ── SAVE BUTTON ── */
+function toggleSave(btn) {
+  var saved = btn.classList.toggle('saved');
+  btn.textContent = saved ? '✅ Saved' : '🔖 Save';
+  btn.style.background  = saved ? '#4F46E5' : '';
+  btn.style.color       = saved ? '#fff'    : '';
+  btn.style.borderColor = saved ? '#4F46E5' : '';
+}
+
+// ═══════════════════════════════════════════════════════════
+// MODAL — open / close / tabs
+// ═══════════════════════════════════════════════════════════
+function openModal(title) {
+  document.getElementById('modalTitle').textContent = title || '';
+  document.getElementById('donateModal').style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+  switchTab('money');
+  resetMoneyForm();
+}
+function closeModal() {
+  document.getElementById('donateModal').style.display = 'none';
+  document.body.style.overflow = '';
+  showPanel('money');
+}
+
+document.getElementById('donateModal').addEventListener('click', function(e) {
+  if (e.target === this) closeModal();
+});
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape' && document.getElementById('donateModal').style.display === 'flex')
+    closeModal();
+});
+
+/* ── TABS ── */
+function switchTab(tab) {
+  var monBtn = document.getElementById('tabMoneyBtn');
+  var itmBtn = document.getElementById('tabItemsBtn');
+  var active = { background: '#fff', boxShadow: '0 1px 3px rgba(0,0,0,.1)' };
+  var idle   = { background: 'transparent', boxShadow: 'none' };
+
+  if (tab === 'money') {
+    Object.assign(monBtn.style, active); monBtn.style.color = '#4F46E5';
+    Object.assign(itmBtn.style, idle);   itmBtn.style.color = '#6B7280';
+    showPanel('money');
+  } else {
+    Object.assign(itmBtn.style, active); itmBtn.style.color = '#059669';
+    Object.assign(monBtn.style, idle);   monBtn.style.color = '#6B7280';
+    showPanel('items');
+    buildChecklist('food');
+  }
+}
+
+function showPanel(name) {
+  document.getElementById('panelMoney').style.display   = name === 'money'   ? '' : 'none';
+  document.getElementById('panelItems').style.display   = name === 'items'   ? '' : 'none';
+  document.getElementById('panelSuccess').style.display = name === 'success' ? '' : 'none';
+}
+
+// ═══════════════════════════════════════════════════════════
+// MONEY TAB
+// ═══════════════════════════════════════════════════════════
+var impactMap = {
+  100:  '₹100 can provide nutritious meals for 5 children.',
+  500:  '₹500 can buy stationery kits for 3 students.',
+  1000: '₹1,000 can feed a family of 4 for a week.',
+  5000: '₹5,000 can fund a medical check-up camp for 20 people.'
+};
+
+function pickAmt(btn, amt) {
+  document.querySelectorAll('.amt-pick').forEach(function(b) { b.classList.remove('amt-active'); });
+  btn.classList.add('amt-active');
+  document.getElementById('amtInput').value = amt;
+  updateImpact(amt);
+}
+
+function updateImpact(amt) {
+  var el = document.getElementById('impactText');
+  if (el) el.textContent = impactMap[amt] || '₹' + amt + ' will go directly to the NGO\'s stated need.';
+}
+
+document.getElementById('amtInput').addEventListener('input', function() {
+  updateImpact(parseInt(this.value) || 0);
+});
+
+function resetMoneyForm() {
+  document.getElementById('amtInput').value    = 1000;
+  document.getElementById('donorName').value   = '';
+  document.getElementById('donorPhone').value  = '';
+  document.getElementById('donorEmail').value  = '';
+  document.getElementById('donorMsg').value    = '';
+  document.getElementById('anonymous').checked = false;
+  document.querySelectorAll('.amt-pick').forEach(function(b, i) { b.classList.toggle('amt-active', i === 2); });
+  updateImpact(1000);
+}
+
+function confirmMoney() {
+  var amt  = document.getElementById('amtInput').value;
+  var name = document.getElementById('donorName').value.trim();
+  var email= document.getElementById('donorEmail').value.trim();
+  if (!amt || parseInt(amt) < 10) { alert('Please enter a valid amount (min ₹10).'); return; }
+
+  var btn = document.getElementById('confirmMoneyBtn');
+  btn.textContent = 'Processing…';
+  btn.style.background = '#6366F1';
+  btn.disabled = true;
+
+  setTimeout(function() {
+    btn.textContent = '♥ Confirm Donation';
+    btn.style.background = '#4F46E5';
+    btn.disabled = false;
+    document.getElementById('successEmoji').textContent   = '🎉';
+    document.getElementById('successHeading').textContent = 'Thank You' + (name ? ', ' + name.split(' ')[0] : '') + '!';
+    document.getElementById('successMsg').textContent     =
+      '₹' + parseInt(amt).toLocaleString('en-IN') + ' donation confirmed.' +
+      (email ? ' A receipt will be sent to ' + email + '.' : ' Your generosity creates real impact.');
+    showPanel('success');
+  }, 1500);
+}
+
+// ═══════════════════════════════════════════════════════════
+// ITEMS TAB
+// ═══════════════════════════════════════════════════════════
+var itemsByCategory = {
+  food:      ['Rice / Dal', 'Cooking Oil', 'Ready-to-eat Packets', 'Biscuits & Snacks', 'Baby Food', 'Dry Fruits', 'Sugar / Salt / Spices'],
+  education: ['Notebooks', 'Pens & Pencils', 'School Bags', 'Geometry Boxes', 'Crayons & Colours', 'Textbooks', 'Dictionaries', 'Stationery Kits'],
+  clothes:   ['T-Shirts', 'Trousers / Jeans', 'School Uniforms', 'Winter Jackets', 'Sarees / Kurtis', 'Children\'s Clothes', 'Footwear / Shoes', 'Undergarments (New Only)'],
+  health:    ['Medicines (sealed)', 'First Aid Kits', 'Masks & Gloves', 'Wheelchairs / Crutches', 'Sanitary Pads', 'ORS Packets', 'Vitamins & Supplements'],
+  shelter:   ['Blankets', 'Bedsheets & Pillows', 'Mosquito Nets', 'Tarpaulin Sheets', 'Kitchen Utensils', 'Mattresses', 'Towels'],
+  toys:      ['Board Games', 'Soft Toys / Dolls', 'Puzzles', 'Sports Equipment', 'Colouring Books', 'Building Blocks', 'Story Books'],
+  other:     ['Laptops / Tablets', 'Sewing Machines', 'Fans / Heaters', 'Solar Lamps', 'Bicycles', 'Water Bottles', 'Bags & Luggage']
+};
+
+var selectedItems  = [];
+var selectedDelivery = 'dropoff';
+
+function buildChecklist(cat) {
+  var container = document.getElementById('itemChecklist');
+  var items = itemsByCategory[cat] || [];
+  selectedItems = [];
+  container.innerHTML = items.map(function(item) {
+    var safe = item.replace(/'/g, "\\'");
+    return '<div class="item-check-row" onclick="toggleItem(this,\'' + safe + '\')">' +
+           '<span class="item-tick" style="flex-shrink:0;font-size:1rem;">☐</span>' +
+           '<span>' + item + '</span></div>';
+  }).join('');
+}
+
+function toggleItem(row, item) {
+  var ticked = row.classList.toggle('ticked');
+  row.querySelector('.item-tick').textContent = ticked ? '☑' : '☐';
+  if (ticked) { selectedItems.push(item); }
+  else        { selectedItems = selectedItems.filter(function(i) { return i !== item; }); }
+}
+
+function pickCategory(btn, cat) {
+  document.querySelectorAll('.cat-chip').forEach(function(b) { b.classList.remove('cat-active'); });
+  btn.classList.add('cat-active');
+  buildChecklist(cat);
+}
+
+function pickDelivery(btn, mode) {
+  document.querySelectorAll('.del-btn').forEach(function(b) { b.classList.remove('del-active'); });
+  btn.classList.add('del-active');
+  selectedDelivery = mode;
+}
+
+function confirmItems() {
+  var name  = (document.getElementById('itemDonorName')  || { value: '' }).value.trim();
+  var phone = (document.getElementById('itemDonorPhone') || { value: '' }).value.trim();
+  var city  = (document.getElementById('itemDonorCity')  || { value: '' }).value.trim();
+  if (!name)  { alert('Please enter your name.');         return; }
+  if (!phone) { alert('Please enter your phone number.'); return; }
+  if (!city)  { alert('Please enter your city/area.');    return; }
+
+  var itemList = selectedItems.length
+    ? selectedItems.join(', ')
+    : ((document.getElementById('itemQty') || { value: '' }).value.trim() || 'items as described');
+
+  var deliveryLabel = { dropoff: 'dropping off', courier: 'couriering', pickup: 'NGO pick-up', event: 'a donation drive event' }[selectedDelivery] || '';
+
+  var btn = document.getElementById('confirmItemsBtn');
+  btn.textContent = 'Submitting…';
+  btn.style.background = '#047857';
+  btn.disabled = true;
+
+  setTimeout(function() {
+    btn.textContent = '📦 Submit Item Donation';
+    btn.style.background = '#059669';
+    btn.disabled = false;
+    document.getElementById('successEmoji').textContent   = '📦';
+    document.getElementById('successHeading').textContent = 'Request Received, ' + name.split(' ')[0] + '!';
+    document.getElementById('successMsg').textContent     =
+      'Thank you for offering ' + itemList + ' via ' + deliveryLabel +
+      '. The NGO will contact you on ' + phone + ' within 24 hours.';
+    showPanel('success');
+  }, 1500);
+}
+
+// ═══════════════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════════════
+window.addEventListener('load', function() {
+  document.querySelectorAll('.nbc-prog-fill').forEach(function(fill) {
+    var w = fill.style.width;
+    fill.style.width = '0%';
+    fill.style.transition = 'width 1s ease';
+    setTimeout(function() { fill.style.width = w; }, 300);
+  });
+  sortAndFilter();
+});
+</script>
+
+</body>
+</html>

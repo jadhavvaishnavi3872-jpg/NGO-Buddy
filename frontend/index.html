@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NGO Buddy – Connect. Give. Impact.</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Feather Icons -->
+  <script src="https://unpkg.com/feather-icons"></script>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="nav-logo">
+        <span class="logo-icon">🤝</span>
+        <span class="logo-text">NGO<strong>Buddy</strong></span>
+      </a>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#needs">Browse Needs</a></li>
+        <li><a href="#categories">Categories</a></li>
+        <li><a href="#testimonials">Stories</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="login.html" class="btn btn-ghost">Log In</a>
+        <a href="register.html" class="btn btn-primary">Get Started</a>
+      </div>
+
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="home">
+    <div class="hero-bg-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+    </div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          Live Needs Board – Updated Daily
+        </div>
+        <h1 class="hero-title">
+          Every NGO's Need,<br />
+          <span class="gradient-text">One Powerful Board.</span>
+        </h1>
+        <p class="hero-subtitle">
+          Connecting compassionate donors and volunteers with NGOs that need them most.
+          Browse real-time needs, pledge support, and track your impact — all in one place.
+        </p>
+        <div class="hero-cta">
+          <a href="needs-board.html" class="btn btn-primary btn-lg">
+            <i data-feather="grid"></i>
+            Browse Needs Board
+          </a>
+          <a href="register.html" class="btn btn-outline btn-lg">
+            <i data-feather="heart"></i>
+            Register Your NGO
+          </a>
+        </div>
+        <div class="hero-trust">
+          <div class="trust-avatars">
+            <img src="https://i.pravatar.cc/32?img=1" alt="user" />
+            <img src="https://i.pravatar.cc/32?img=2" alt="user" />
+            <img src="https://i.pravatar.cc/32?img=3" alt="user" />
+            <img src="https://i.pravatar.cc/32?img=4" alt="user" />
+          </div>
+          <span>Joined by <strong>2,400+</strong> donors this month</span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card-float card-1">
+          <div class="float-card">
+            <div class="fc-icon bg-green">🍎</div>
+            <div class="fc-info">
+              <span class="fc-title">Food Supply Needed</span>
+              <span class="fc-org">Feeding India NGO</span>
+            </div>
+            <span class="fc-badge urgent">Urgent</span>
+          </div>
+        </div>
+        <div class="hero-card-float card-2">
+          <div class="float-card">
+            <div class="fc-icon bg-blue">📚</div>
+            <div class="fc-info">
+              <span class="fc-title">School Kits Drive</span>
+              <span class="fc-org">Educate Tomorrow</span>
+            </div>
+            <span class="fc-badge moderate">Moderate</span>
+          </div>
+        </div>
+        <div class="hero-card-float card-3">
+          <div class="float-card">
+            <div class="fc-icon bg-purple">🏥</div>
+            <div class="fc-info">
+              <span class="fc-title">Medical Volunteers</span>
+              <span class="fc-org">HealthFirst NGO</span>
+            </div>
+            <span class="fc-badge urgent">Urgent</span>
+          </div>
+        </div>
+        <div class="hero-main-card">
+          <div class="main-card-header">
+            <span>🌍 Live Needs Board</span>
+            <span class="live-dot"><span></span> Live</span>
+          </div>
+          <div class="main-card-stat">
+            <div class="mcs-item">
+              <span class="mcs-num">142</span>
+              <span class="mcs-label">Active Needs</span>
+            </div>
+            <div class="mcs-divider"></div>
+            <div class="mcs-item">
+              <span class="mcs-num">89</span>
+              <span class="mcs-label">NGOs Listed</span>
+            </div>
+            <div class="mcs-divider"></div>
+            <div class="mcs-item">
+              <span class="mcs-num">₹12L</span>
+              <span class="mcs-label">Raised</span>
+            </div>
+          </div>
+          <div class="main-card-progress">
+            <div class="progress-label">
+              <span>Monthly Goal</span><span>68%</span>
+            </div>
+            <div class="progress-bar-wrap">
+              <div class="progress-bar-fill" style="width: 68%"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STATS ===== -->
+  <section class="stats-strip">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item" data-count="320">
+          <span class="stat-num" data-target="320">0</span>
+          <span class="stat-plus">+</span>
+          <span class="stat-label">NGOs Registered</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item" data-count="8500">
+          <span class="stat-num" data-target="8500">0</span>
+          <span class="stat-plus">+</span>
+          <span class="stat-label">Volunteers Joined</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item" data-count="45">
+          <span class="stat-num" data-target="45">0</span>
+          <span class="stat-plus">L+</span>
+          <span class="stat-label">₹ Raised</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item" data-count="1200">
+          <span class="stat-num" data-target="1200">0</span>
+          <span class="stat-plus">+</span>
+          <span class="stat-label">Needs Fulfilled</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== HOW IT WORKS ===== -->
+  <section class="how-it-works section-pad" id="how-it-works">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Simple Process</span>
+        <h2 class="section-title">How NGO Buddy Works</h2>
+        <p class="section-subtitle">Three simple steps to connect need with action.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card" data-step="1">
+          <div class="step-number">01</div>
+          <div class="step-icon-wrap bg-orange">
+            <i data-feather="edit-3"></i>
+          </div>
+          <h3>NGOs Post Their Needs</h3>
+          <p>Registered NGOs list what they need — funds, volunteers, supplies — with urgency level and target amount.</p>
+          <div class="step-arrow">→</div>
+        </div>
+        <div class="step-card" data-step="2">
+          <div class="step-number">02</div>
+          <div class="step-icon-wrap bg-blue">
+            <i data-feather="search"></i>
+          </div>
+          <h3>You Browse the Board</h3>
+          <p>Filter by category, urgency, or location. Find causes you care about in seconds.</p>
+          <div class="step-arrow">→</div>
+        </div>
+        <div class="step-card" data-step="3">
+          <div class="step-number">03</div>
+          <div class="step-icon-wrap bg-green">
+            <i data-feather="zap"></i>
+          </div>
+          <h3>Take Action Instantly</h3>
+          <p>Donate, volunteer, or share — every action is tracked so NGOs can see their support grow in real time.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FEATURED NEEDS ===== -->
+  <section class="featured-needs section-pad" id="needs">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Live Needs</span>
+        <h2 class="section-title">Current Needs Across India</h2>
+        <p class="section-subtitle">Real needs from verified NGOs. Updated daily.</p>
+      </div>
+
+      <div class="filter-tabs">
+        <button class="filter-tab active" data-filter="all">All</button>
+        <button class="filter-tab" data-filter="food">Food</button>
+        <button class="filter-tab" data-filter="education">Education</button>
+        <button class="filter-tab" data-filter="health">Health</button>
+        <button class="filter-tab" data-filter="shelter">Shelter</button>
+        <button class="filter-tab" data-filter="volunteer">Volunteers</button>
+      </div>
+
+      <div class="needs-grid" id="needsGrid">
+
+        <div class="need-card" data-category="food">
+          <div class="need-card-header">
+            <span class="need-category-badge food">🍎 Food</span>
+            <span class="need-urgency urgent">🔴 Urgent</span>
+          </div>
+          <h3 class="need-title">Emergency Food Packets for Flood Victims</h3>
+          <p class="need-org"><i data-feather="home"></i> Asha Foundation, Mumbai</p>
+          <p class="need-desc">We need 5,000 food packets for families displaced by recent flooding in coastal Maharashtra.</p>
+          <div class="need-progress">
+            <div class="np-labels">
+              <span>₹1,20,000 raised</span>
+              <span>of ₹2,00,000</span>
+            </div>
+            <div class="np-bar"><div class="np-fill" style="width:60%"></div></div>
+          </div>
+          <div class="need-footer">
+            <div class="need-meta">
+              <span><i data-feather="users"></i> 14 volunteers</span>
+              <span><i data-feather="clock"></i> 3 days left</span>
+            </div>
+            <a href="needs-board.html" class="btn btn-primary btn-sm">Help Now</a>
+          </div>
+        </div>
+
+        <div class="need-card" data-category="education">
+          <div class="need-card-header">
+            <span class="need-category-badge education">📚 Education</span>
+            <span class="need-urgency moderate">🟡 Moderate</span>
+          </div>
+          <h3 class="need-title">School Stationery Kits for 200 Children</h3>
+          <p class="need-org"><i data-feather="home"></i> Educate India Trust, Delhi</p>
+          <p class="need-desc">200 underprivileged children need basic stationery, books, and school bags for the new academic year.</p>
+          <div class="need-progress">
+            <div class="np-labels">
+              <span>₹45,000 raised</span>
+              <span>of ₹80,000</span>
+            </div>
+            <div class="np-bar"><div class="np-fill" style="width:56%"></div></div>
+          </div>
+          <div class="need-footer">
+            <div class="need-meta">
+              <span><i data-feather="users"></i> 8 volunteers</span>
+              <span><i data-feather="clock"></i> 12 days left</span>
+            </div>
+            <a href="needs-board.html" class="btn btn-primary btn-sm">Help Now</a>
+          </div>
+        </div>
+
+        <div class="need-card" data-category="health">
+          <div class="need-card-header">
+            <span class="need-category-badge health">🏥 Health</span>
+            <span class="need-urgency urgent">🔴 Urgent</span>
+          </div>
+          <h3 class="need-title">Medical Volunteers for Rural Health Camp</h3>
+          <p class="need-org"><i data-feather="home"></i> HealthFirst NGO, Pune</p>
+          <p class="need-desc">Seeking 10 medical volunteers (doctors/nurses) for a 2-day free health camp in Nashik district villages.</p>
+          <div class="need-progress">
+            <div class="np-labels">
+              <span>6 volunteers signed up</span>
+              <span>of 10 needed</span>
+            </div>
+            <div class="np-bar"><div class="np-fill" style="width:60%"></div></div>
+          </div>
+          <div class="need-footer">
+            <div class="need-meta">
+              <span><i data-feather="users"></i> 6 volunteers</span>
+              <span><i data-feather="clock"></i> 5 days left</span>
+            </div>
+            <a href="needs-board.html" class="btn btn-primary btn-sm">Volunteer</a>
+          </div>
+        </div>
+
+        <div class="need-card" data-category="shelter">
+          <div class="need-card-header">
+            <span class="need-category-badge shelter">🏠 Shelter</span>
+            <span class="need-urgency low">🟢 Low</span>
+          </div>
+          <h3 class="need-title">Blankets & Winter Clothing Drive</h3>
+          <p class="need-org"><i data-feather="home"></i> Warm Hearts NGO, Shimla</p>
+          <p class="need-desc">Collecting blankets and warm clothes for homeless families ahead of winter in Himachal Pradesh.</p>
+          <div class="need-progress">
+            <div class="np-labels">
+              <span>₹32,000 raised</span>
+              <span>of ₹60,000</span>
+            </div>
+            <div class="np-bar"><div class="np-fill" style="width:53%"></div></div>
+          </div>
+          <div class="need-footer">
+            <div class="need-meta">
+              <span><i data-feather="users"></i> 22 donors</span>
+              <span><i data-feather="clock"></i> 20 days left</span>
+            </div>
+            <a href="needs-board.html" class="btn btn-primary btn-sm">Donate</a>
+          </div>
+        </div>
+
+        <div class="need-card" data-category="education">
+          <div class="need-card-header">
+            <span class="need-category-badge education">📚 Education</span>
+            <span class="need-urgency moderate">🟡 Moderate</span>
+          </div>
+          <h3 class="need-title">Tablets for Online Learning Program</h3>
+          <p class="need-org"><i data-feather="home"></i> Digital Dreams, Bangalore</p>
+          <p class="need-desc">We need 50 tablets to run digital literacy programs for tribal children in Karnataka.</p>
+          <div class="need-progress">
+            <div class="np-labels">
+              <span>₹75,000 raised</span>
+              <span>of ₹1,50,000</span>
+            </div>
+            <div class="np-bar"><div class="np-fill" style="width:50%"></div></div>
+          </div>
+          <div class="need-footer">
+            <div class="need-meta">
+              <span><i data-feather="users"></i> 5 volunteers</span>
+              <span><i data-feather="clock"></i> 18 days left</span>
+            </div>
+            <a href="needs-board.html" class="btn btn-primary btn-sm">Help Now</a>
+          </div>
+        </div>
+
+        <div class="need-card" data-category="food">
+          <div class="need-card-header">
+            <span class="need-category-badge food">🍎 Food</span>
+            <span class="need-urgency moderate">🟡 Moderate</span>
+          </div>
+          <h3 class="need-title">Monthly Ration Kits for 300 Families</h3>
+          <p class="need-org"><i data-feather="home"></i> Roti Bank, Chennai</p>
+          <p class="need-desc">Monthly ration kits including rice, dal, oil, and spices for 300 below-poverty-line families.</p>
+          <div class="need-progress">
+            <div class="np-labels">
+              <span>₹90,000 raised</span>
+              <span>of ₹1,20,000</span>
+            </div>
+            <div class="np-bar"><div class="np-fill" style="width:75%"></div></div>
+          </div>
+          <div class="need-footer">
+            <div class="need-meta">
+              <span><i data-feather="users"></i> 31 donors</span>
+              <span><i data-feather="clock"></i> 8 days left</span>
+            </div>
+            <a href="needs-board.html" class="btn btn-primary btn-sm">Donate</a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="section-cta">
+        <a href="needs-board.html" class="btn btn-outline btn-lg">
+          View All 142 Needs <i data-feather="arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CATEGORIES ===== -->
+  <section class="categories section-pad" id="categories">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Browse by Cause</span>
+        <h2 class="section-title">Find a Cause You Care About</h2>
+      </div>
+      <div class="categories-grid">
+        <a href="needs-board.html?cat=food" class="cat-card">
+          <div class="cat-icon">🍎</div>
+          <h4>Food & Nutrition</h4>
+          <span class="cat-count">38 active needs</span>
+        </a>
+        <a href="needs-board.html?cat=education" class="cat-card">
+          <div class="cat-icon">📚</div>
+          <h4>Education</h4>
+          <span class="cat-count">24 active needs</span>
+        </a>
+        <a href="needs-board.html?cat=health" class="cat-card">
+          <div class="cat-icon">🏥</div>
+          <h4>Healthcare</h4>
+          <span class="cat-count">19 active needs</span>
+        </a>
+        <a href="needs-board.html?cat=shelter" class="cat-card">
+          <div class="cat-icon">🏠</div>
+          <h4>Shelter</h4>
+          <span class="cat-count">15 active needs</span>
+        </a>
+        <a href="needs-board.html?cat=environment" class="cat-card">
+          <div class="cat-icon">🌱</div>
+          <h4>Environment</h4>
+          <span class="cat-count">12 active needs</span>
+        </a>
+        <a href="needs-board.html?cat=women" class="cat-card">
+          <div class="cat-icon">👩</div>
+          <h4>Women Empowerment</h4>
+          <span class="cat-count">18 active needs</span>
+        </a>
+        <a href="needs-board.html?cat=children" class="cat-card">
+          <div class="cat-icon">👶</div>
+          <h4>Child Welfare</h4>
+          <span class="cat-count">21 active needs</span>
+        </a>
+        <a href="needs-board.html?cat=disaster" class="cat-card">
+          <div class="cat-icon">🆘</div>
+          <h4>Disaster Relief</h4>
+          <span class="cat-count">9 active needs</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS ===== -->
+  <section class="testimonials section-pad" id="testimonials">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Real Stories</span>
+        <h2 class="section-title">Impact That Speaks for Itself</h2>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testi-card featured">
+          <div class="testi-quote">"</div>
+          <p>"NGO Buddy transformed how we reach donors. We posted our need on Monday and had 80% funding by Thursday. This platform is a game-changer for small NGOs like ours."</p>
+          <div class="testi-author">
+            <img src="https://i.pravatar.cc/48?img=10" alt="Priya Sharma" />
+            <div>
+              <strong>Priya Sharma</strong>
+              <span>Director, Asha Foundation</span>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-quote">"</div>
+          <p>"As a donor, I finally have one place to see who needs what. I've donated to 6 NGOs through NGO Buddy and can track every rupee's impact."</p>
+          <div class="testi-author">
+            <img src="https://i.pravatar.cc/48?img=20" alt="Rahul Mehta" />
+            <div>
+              <strong>Rahul Mehta</strong>
+              <span>Regular Donor, Bangalore</span>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-quote">"</div>
+          <p>"I volunteered for a medical camp I found here. The process was seamless — signup, confirmation, and updates all in one app. I'm hooked."</p>
+          <div class="testi-author">
+            <img src="https://i.pravatar.cc/48?img=30" alt="Dr. Ananya Singh" />
+            <div>
+              <strong>Dr. Ananya Singh</strong>
+              <span>Volunteer Doctor, Pune</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CTA BANNER ===== -->
+  <section class="cta-banner">
+    <div class="cta-bg-shape"></div>
+    <div class="container">
+      <div class="cta-content">
+        <h2>Ready to Make a Difference?</h2>
+        <p>Join thousands of donors and volunteers already creating impact across India.</p>
+        <div class="cta-buttons">
+          <a href="register.html?role=donor" class="btn btn-white btn-lg">
+            <i data-feather="heart"></i> I Want to Donate
+          </a>
+          <a href="register.html?role=volunteer" class="btn btn-outline-white btn-lg">
+            <i data-feather="user-check"></i> I Want to Volunteer
+          </a>
+          <a href="register.html?role=ngo" class="btn btn-outline-white btn-lg">
+            <i data-feather="flag"></i> Register My NGO
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="nav-logo">
+            <span class="logo-icon">🤝</span>
+            <span class="logo-text">NGO<strong>Buddy</strong></span>
+          </a>
+          <p>Connecting compassion with causes. Every need deserves to be seen, every giver deserves to be guided.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Twitter"><i data-feather="twitter"></i></a>
+            <a href="#" aria-label="Instagram"><i data-feather="instagram"></i></a>
+            <a href="#" aria-label="LinkedIn"><i data-feather="linkedin"></i></a>
+            <a href="#" aria-label="Facebook"><i data-feather="facebook"></i></a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h5>Platform</h5>
+          <ul>
+            <li><a href="needs-board.html">Browse Needs</a></li>
+            <li><a href="register.html?role=ngo">List Your NGO</a></li>
+            <li><a href="#">Volunteer Portal</a></li>
+            <li><a href="#">Impact Reports</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h5>Company</h5>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Press Kit</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-newsletter">
+          <h5>Stay Updated</h5>
+          <p>Get weekly updates on urgent needs and impact stories.</p>
+          <form class="newsletter-form" id="newsletterForm">
+            <input type="email" placeholder="your@email.com" required />
+            <button type="submit" class="btn btn-primary">Subscribe</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 NGOBuddy. Built with ❤️ for India.</span>
+        <div class="footer-legal">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Use</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
