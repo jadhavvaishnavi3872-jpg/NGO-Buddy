@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NGO Dashboard – NGO Buddy</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+</head>
+<body class="dash-body">
+
+<!-- ═══ TOP NAV ═══ -->
+<nav class="dash-nav">
+  <button class="dash-mob-toggle" onclick="toggleSidebar()">☰</button>
+  <a href="index.html" class="dash-nav-logo">🤝 NGO<strong>Buddy</strong></a>
+  <div class="dash-nav-right">
+    <div class="dash-notif">
+      🔔
+      <span class="notif-dot">3</span>
+    </div>
+    <div class="dash-user-chip">
+      <div class="dash-avatar avatar-purple">AF</div>
+      <div>
+        <div class="dash-user-name">Asha Foundation</div>
+        <div class="dash-user-role">NGO Account</div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══ LAYOUT ═══ -->
+<div class="dash-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="dash-sidebar" id="dashSidebar">
+    <span class="sb-section-title">Main Menu</span>
+    <a class="sb-link active" onclick="showSection('overview')">
+      <span class="sb-icon">📊</span> Overview
+    </a>
+    <a class="sb-link" onclick="showSection('post-need')">
+      <span class="sb-icon">➕</span> Post a Need
+    </a>
+    <a class="sb-link" onclick="showSection('my-needs')">
+      <span class="sb-icon">📋</span> My Needs
+      <span class="sb-badge">4</span>
+    </a>
+    <a class="sb-link" onclick="showSection('responses')">
+      <span class="sb-icon">💬</span> Responses
+      <span class="sb-badge orange">7</span>
+    </a>
+    <a class="sb-link" onclick="showSection('donations')">
+      <span class="sb-icon">💰</span> Donations Received
+    </a>
+    <a class="sb-link" onclick="showSection('volunteers')">
+      <span class="sb-icon">🙋</span> Volunteers
+    </a>
+
+    <span class="sb-section-title">Settings</span>
+    <a class="sb-link" onclick="showSection('profile')">
+      <span class="sb-icon">🏢</span> NGO Profile
+    </a>
+    <a class="sb-link" href="needs-board.html">
+      <span class="sb-icon">🌐</span> View Public Board
+    </a>
+
+    <div class="sb-footer">
+      <div class="sb-profile">
+        <div class="dash-avatar avatar-purple" style="width:36px;height:36px;font-size:0.8rem;">AF</div>
+        <div class="sb-profile-info">
+          <strong>Asha Foundation</strong>
+          <span>Mumbai, MH</span>
+        </div>
+        <button class="sb-logout" onclick="window.location.href='login.html'" title="Logout">🚪</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="dash-main">
+
+    <!-- ══ OVERVIEW SECTION ══ -->
+    <div id="sec-overview">
+      <div class="dash-page-header">
+        <div class="dph-left">
+          <h2>Welcome back, Asha Foundation 👋</h2>
+          <p>Here's what's happening with your needs today — Friday, 14 Aug 2026</p>
+        </div>
+        <button class="btn-primary" onclick="showSection('post-need')">➕ Post New Need</button>
+      </div>
+
+      <!-- Stats -->
+      <div class="dash-stats">
+        <div class="dash-stat-card">
+          <div class="dsc-icon indigo">📋</div>
+          <div>
+            <div class="dsc-num">4</div>
+            <div class="dsc-label">Active Needs</div>
+            <div class="dsc-change up">↑ 1 this week</div>
+          </div>
+        </div>
+        <div class="dash-stat-card">
+          <div class="dsc-icon green">💰</div>
+          <div>
+            <div class="dsc-num">₹3.2L</div>
+            <div class="dsc-label">Total Raised</div>
+            <div class="dsc-change up">↑ ₹42k this month</div>
+          </div>
+        </div>
+        <div class="dash-stat-card">
+          <div class="dsc-icon amber">🙋</div>
+          <div>
+            <div class="dsc-num">38</div>
+            <div class="dsc-label">Volunteers Joined</div>
+            <div class="dsc-change up">↑ 6 this week</div>
+          </div>
+        </div>
+        <div class="dash-stat-card">
+          <div class="dsc-icon rose">💬</div>
+          <div>
+            <div class="dsc-num">7</div>
+            <div class="dsc-label">New Responses</div>
+            <div class="dsc-change up">↑ 3 today</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active needs summary + activity feed -->
+      <div style="display:grid;grid-template-columns:1.6fr 1fr;gap:1.25rem;">
+
+        <!-- Active needs table -->
+        <div class="dash-panel">
+          <div class="panel-header">
+            <h3>Active Needs</h3>
+            <div class="panel-header-actions">
+              <button class="btn-ghost btn-sm" onclick="showSection('my-needs')">View All</button>
+              <button class="btn-primary btn-sm" onclick="showSection('post-need')">+ Add</button>
+            </div>
+          </div>
+          <div class="dash-table-wrap">
+            <table class="dash-table">
+              <thead>
+                <tr>
+                  <th>Need</th>
+                  <th>Category</th>
+                  <th>Progress</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="td-title">Emergency Food Packets<small>3 days left</small></td>
+                  <td><span class="td-cat food">🍎 Food</span></td>
+                  <td class="td-prog">
+                    <div class="td-prog-bar"><div class="td-prog-fill" style="width:60%"></div></div>
+                    <div class="td-prog-label">₹1.2L / ₹2L — 60%</div>
+                  </td>
+                  <td><span class="td-status urgent">🔴 Urgent</span></td>
+                </tr>
+                <tr>
+                  <td class="td-title">School Stationery Kits<small>12 days left</small></td>
+                  <td><span class="td-cat education">📚 Education</span></td>
+                  <td class="td-prog">
+                    <div class="td-prog-bar"><div class="td-prog-fill" style="width:56%"></div></div>
+                    <div class="td-prog-label">₹45k / ₹80k — 56%</div>
+                  </td>
+                  <td><span class="td-status active">🟢 Active</span></td>
+                </tr>
+                <tr>
+                  <td class="td-title">Medical Volunteers<small>5 days left</small></td>
+                  <td><span class="td-cat health">🏥 Health</span></td>
+                  <td class="td-prog">
+                    <div class="td-prog-bar"><div class="td-prog-fill" style="width:60%"></div></div>
+                    <div class="td-prog-label">6 / 10 volunteers</div>
+                  </td>
+                  <td><span class="td-status urgent">🔴 Urgent</span></td>
+                </tr>
+                <tr>
+                  <td class="td-title">Winter Clothing Drive<small>20 days left</small></td>
+                  <td><span class="td-cat shelter">🏠 Shelter</span></td>
+                  <td class="td-prog">
+                    <div class="td-prog-bar"><div class="td-prog-fill" style="width:53%"></div></div>
+                    <div class="td-prog-label">₹32k / ₹60k — 53%</div>
+                  </td>
+                  <td><span class="td-status active">🟢 Active</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Activity feed -->
+        <div class="dash-panel">
+          <div class="panel-header"><h3>Recent Activity</h3></div>
+          <div class="panel-body" style="padding-top:0.5rem;">
+            <div class="activity-feed">
+              <div class="activity-item">
+                <div class="activity-dot green">💰</div>
+                <div>
+                  <div class="activity-text">Rahul M. donated <strong>₹1,000</strong> to Food Packets</div>
+                  <div class="activity-time">10 min ago</div>
+                </div>
+              </div>
+              <div class="activity-item">
+                <div class="activity-dot blue">🙋</div>
+                <div>
+                  <div class="activity-text">Dr. Ananya signed up as <strong>volunteer</strong> for Health Camp</div>
+                  <div class="activity-time">1 hour ago</div>
+                </div>
+              </div>
+              <div class="activity-item">
+                <div class="activity-dot amber">📦</div>
+                <div>
+                  <div class="activity-text">Priya S. offered <strong>20 school bags</strong> for Stationery Need</div>
+                  <div class="activity-time">3 hours ago</div>
+                </div>
+              </div>
+              <div class="activity-item">
+                <div class="activity-dot green">💰</div>
+                <div>
+                  <div class="activity-text">Anonymous donated <strong>₹5,000</strong> to Food Packets</div>
+                  <div class="activity-time">5 hours ago</div>
+                </div>
+              </div>
+              <div class="activity-item">
+                <div class="activity-dot purple">✅</div>
+                <div>
+                  <div class="activity-text">Need <strong>"Blankets Drive"</strong> reached 50% goal!</div>
+                  <div class="activity-time">Yesterday</div>
+                </div>
+              </div>
+              <div class="activity-item">
+                <div class="activity-dot blue">🙋</div>
+                <div>
+                  <div class="activity-text">Amit K. and 2 others joined as volunteers</div>
+                  <div class="activity-time">Yesterday</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ══ POST A NEED SECTION ══ -->
+    <div id="sec-post-need" style="display:none;">
+      <div class="dash-page-header">
+        <div class="dph-left">
+          <h2>Post a New Need</h2>
+          <p>Fill in the details below. Your need goes live immediately after submission.</p>
+        </div>
+      </div>
+
+      <div class="dash-panel">
+        <div class="panel-header"><h3>Need Details</h3></div>
+        <div class="panel-body">
+          <form class="dash-form" id="postNeedForm">
+
+            <div class="form-group">
+              <label>Need Title *</label>
+              <input class="dash-input" id="needTitle" placeholder="e.g. Emergency Food Packets for Flood Victims" required />
+            </div>
+
+            <div class="form-row-3">
+              <div class="form-group">
+                <label>Category *</label>
+                <select class="dash-select" id="needCategory" required>
+                  <option value="">Select category</option>
+                  <option value="food">🍎 Food & Nutrition</option>
+                  <option value="education">📚 Education</option>
+                  <option value="health">🏥 Healthcare</option>
+                  <option value="shelter">🏠 Shelter</option>
+                  <option value="environment">🌱 Environment</option>
+                  <option value="women">👩 Women Empowerment</option>
+                  <option value="children">👶 Child Welfare</option>
+                  <option value="disaster">🆘 Disaster Relief</option>
+                  <option value="other">📦 Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Urgency Level *</label>
+                <select class="dash-select" id="needUrgency" required>
+                  <option value="urgent">🔴 Urgent</option>
+                  <option value="moderate" selected>🟡 Moderate</option>
+                  <option value="low">🟢 Low</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Need Type *</label>
+                <select class="dash-select" id="needType" onchange="toggleNeedType(this.value)" required>
+                  <option value="funds">💰 Funds</option>
+                  <option value="volunteers">🙋 Volunteers</option>
+                  <option value="supplies">📦 Supplies</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Description *</label>
+              <textarea class="dash-textarea" id="needDesc" placeholder="Describe the need in detail — who it helps, how many people, what specifically is needed…" required></textarea>
+            </div>
+
+            <div class="form-row-2" id="fundsFields">
+              <div class="form-group">
+                <label>Target Amount (₹) *</label>
+                <input class="dash-input" type="number" id="targetAmount" placeholder="e.g. 200000" min="1" />
+              </div>
+              <div class="form-group">
+                <label>Deadline</label>
+                <input class="dash-input" type="date" id="needDeadline" />
+              </div>
+            </div>
+
+            <div class="form-row-2" id="volFields" style="display:none;">
+              <div class="form-group">
+                <label>Volunteers Needed *</label>
+                <input class="dash-input" type="number" id="volunteersNeeded" placeholder="e.g. 10" min="1" />
+              </div>
+              <div class="form-group">
+                <label>Date / Deadline</label>
+                <input class="dash-input" type="date" id="volDeadline" />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label>Location</label>
+                <input class="dash-input" id="needLocation" placeholder="e.g. Mumbai, Maharashtra" />
+              </div>
+              <div class="form-group">
+                <label>Contact Email</label>
+                <input class="dash-input" type="email" id="needContact" placeholder="contact@yourorg.org" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Tags (comma separated)</label>
+              <input class="dash-input" id="needTags" placeholder="e.g. flood relief, food, Maharashtra" />
+            </div>
+
+            <div style="display:flex;gap:0.75rem;justify-content:flex-end;padding-top:0.5rem;border-top:1px solid #F3F4F6;">
+              <button type="button" class="btn-ghost" onclick="showSection('overview')">Cancel</button>
+              <button type="submit" class="btn-primary">🚀 Post Need Live</button>
+            </div>
+
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ MY NEEDS SECTION ══ -->
+    <div id="sec-my-needs" style="display:none;">
+      <div class="dash-page-header">
+        <div class="dph-left">
+          <h2>My Needs</h2>
+          <p>Manage all needs posted by your organisation.</p>
+        </div>
+        <button class="btn-primary" onclick="showSection('post-need')">➕ Post New Need</button>
+      </div>
+
+      <div class="dash-panel">
+        <div class="list-toolbar">
+          <div class="search-box">
+            <span>🔍</span>
+            <input type="text" placeholder="Search needs…" oninput="filterTable(this.value,'needsTableBody')" />
+          </div>
+          <select class="dash-select" style="width:160px;" onchange="filterByStatus(this.value)">
+            <option value="">All Status</option>
+            <option value="active">Active</option>
+            <option value="pending">Pending</option>
+            <option value="closed">Closed</option>
+          </select>
+        </div>
+        <div class="dash-table-wrap">
+          <table class="dash-table">
+            <thead>
+              <tr>
+                <th>Need Title</th>
+                <th>Category</th>
+                <th>Progress</th>
+                <th>Responses</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="needsTableBody">
+              <tr>
+                <td class="td-title">Emergency Food Packets for Flood Victims<small>Deadline: 17 Aug 2026</small></td>
+                <td><span class="td-cat food">🍎 Food</span></td>
+                <td class="td-prog">
+                  <div class="td-prog-bar"><div class="td-prog-fill" style="width:60%"></div></div>
+                  <div class="td-prog-label">₹1,20,000 / ₹2,00,000 — 60%</div>
+                </td>
+                <td style="font-weight:700;color:#4F46E5;">14</td>
+                <td><span class="td-status urgent">🔴 Urgent</span></td>
+                <td class="td-actions">
+                  <button class="tda-btn" title="Edit" onclick="editNeed(this)">✏️</button>
+                  <button class="tda-btn confirm" title="Mark Closed" onclick="closeNeed(this)">✅</button>
+                  <button class="tda-btn del" title="Delete" onclick="deleteNeed(this)">🗑️</button>
+                </td>
+              </tr>
+              <tr>
+                <td class="td-title">School Stationery Kits for 200 Children<small>Deadline: 26 Aug 2026</small></td>
+                <td><span class="td-cat education">📚 Education</span></td>
+                <td class="td-prog">
+                  <div class="td-prog-bar"><div class="td-prog-fill" style="width:56%"></div></div>
+                  <div class="td-prog-label">₹45,000 / ₹80,000 — 56%</div>
+                </td>
+                <td style="font-weight:700;color:#4F46E5;">8</td>
+                <td><span class="td-status active">🟢 Active</span></td>
+                <td class="td-actions">
+                  <button class="tda-btn" title="Edit" onclick="editNeed(this)">✏️</button>
+                  <button class="tda-btn confirm" title="Mark Closed" onclick="closeNeed(this)">✅</button>
+                  <button class="tda-btn del" title="Delete" onclick="deleteNeed(this)">🗑️</button>
+                </td>
+              </tr>
+              <tr>
+                <td class="td-title">Medical Volunteers for Rural Health Camp<small>Deadline: 19 Aug 2026</small></td>
+                <td><span class="td-cat health">🏥 Health</span></td>
+                <td class="td-prog">
+                  <div class="td-prog-bar"><div class="td-prog-fill" style="width:60%"></div></div>
+                  <div class="td-prog-label">6 / 10 volunteers</div>
+                </td>
+                <td style="font-weight:700;color:#4F46E5;">6</td>
+                <td><span class="td-status urgent">🔴 Urgent</span></td>
+                <td class="td-actions">
+                  <button class="tda-btn" title="Edit" onclick="editNeed(this)">✏️</button>
+                  <button class="tda-btn confirm" title="Mark Closed" onclick="closeNeed(this)">✅</button>
+                  <button class="tda-btn del" title="Delete" onclick="deleteNeed(this)">🗑️</button>
+                </td>
+              </tr>
+              <tr>
+                <td class="td-title">Winter Clothing Drive<small>Deadline: 3 Sep 2026</small></td>
+                <td><span class="td-cat shelter">🏠 Shelter</span></td>
+                <td class="td-prog">
+                  <div class="td-prog-bar"><div class="td-prog-fill" style="width:53%"></div></div>
+                  <div class="td-prog-label">₹32,000 / ₹60,000 — 53%</div>
+                </td>
+                <td style="font-weight:700;color:#4F46E5;">22</td>
+                <td><span class="td-status active">🟢 Active</span></td>
+                <td class="td-actions">
+                  <button class="tda-btn" title="Edit" onclick="editNeed(this)">✏️</button>
+                  <button class="tda-btn confirm" title="Mark Closed" onclick="closeNeed(this)">✅</button>
+                  <button class="tda-btn del" title="Delete" onclick="deleteNeed(this)">🗑️</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="dash-pagination">
+          <button class="pg-btn" disabled>‹</button>
+          <button class="pg-btn active">1</button>
+          <button class="pg-btn">2</button>
+          <button class="pg-btn">›</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ RESPONSES SECTION ══ -->
+    <div id="sec-responses" style="display:none;">
+      <div class="dash-page-header">
+        <div class="dph-left">
+          <h2>Responses</h2>
+          <p>Donors and volunteers who responded to your needs.</p>
+        </div>
+      </div>
+      <div class="dash-panel">
+        <div class="panel-tabs">
+          <button class="p-tab active" onclick="switchPTab(this,'tab-money-resp')">💰 Money Donations (4)</button>
+          <button class="p-tab" onclick="switchPTab(this,'tab-items-resp')">📦 Item Donations (2)</button>
+          <button class="p-tab" onclick="switchPTab(this,'tab-vol-resp')">🙋 Volunteers (7)</button>
+        </div>
+        <div id="tab-money-resp" class="tab-panel active">
+          <div class="dash-table-wrap">
+            <table class="dash-table">
+              <thead><tr><th>Donor</th><th>Need</th><th>Amount</th><th>Date</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>Rahul Mehta</td><td>Emergency Food Packets</td><td style="font-weight:700;color:#10B981;">₹1,000</td><td>14 Aug 2026</td><td><span class="td-status confirmed">Confirmed</span></td></tr>
+                <tr><td>Anonymous</td><td>Emergency Food Packets</td><td style="font-weight:700;color:#10B981;">₹5,000</td><td>14 Aug 2026</td><td><span class="td-status confirmed">Confirmed</span></td></tr>
+                <tr><td>Sneha Patil</td><td>School Stationery Kits</td><td style="font-weight:700;color:#10B981;">₹500</td><td>13 Aug 2026</td><td><span class="td-status confirmed">Confirmed</span></td></tr>
+                <tr><td>Vikram Singh</td><td>Winter Clothing Drive</td><td style="font-weight:700;color:#10B981;">₹2,000</td><td>13 Aug 2026</td><td><span class="td-status pending">Pending</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div id="tab-items-resp" class="tab-panel">
+          <div class="dash-table-wrap">
+            <table class="dash-table">
+              <thead><tr><th>Donor</th><th>Items Offered</th><th>Delivery</th><th>Phone</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td>Priya Sharma</td>
+                  <td>20 school bags, 50 notebooks</td>
+                  <td>🏠 Drop off</td>
+                  <td>+91 98765 43210</td>
+                  <td><span class="td-status pending">Pending</span></td>
+                  <td class="td-actions">
+                    <button class="tda-btn confirm" onclick="confirmResponse(this)" title="Confirm">✅</button>
+                    <button class="tda-btn del" onclick="rejectResponse(this)" title="Reject">✕</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Amit Kumar</td>
+                  <td>15 blankets, 10 winter jackets</td>
+                  <td>🚗 NGO Pickup</td>
+                  <td>+91 99999 00000</td>
+                  <td><span class="td-status pending">Pending</span></td>
+                  <td class="td-actions">
+                    <button class="tda-btn confirm" onclick="confirmResponse(this)" title="Confirm">✅</button>
+                    <button class="tda-btn del" onclick="rejectResponse(this)" title="Reject">✕</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div id="tab-vol-resp" class="tab-panel">
+          <div class="dash-table-wrap">
+            <table class="dash-table">
+              <thead><tr><th>Volunteer</th><th>Skill / Role</th><th>Need Applied For</th><th>Phone</th><th>Status</th><th>Action</th></tr></thead>
+              <tbody>
+                <tr><td>Dr. Ananya Singh</td><td>Doctor (MBBS)</td><td>Medical Health Camp</td><td>+91 87654 32109</td><td><span class="td-status active">Confirmed</span></td><td class="td-actions"><button class="tda-btn" title="Message">💬</button></td></tr>
+                <tr><td>Rohan Desai</td><td>Nurse</td><td>Medical Health Camp</td><td>+91 76543 21098</td><td><span class="td-status active">Confirmed</span></td><td class="td-actions"><button class="tda-btn" title="Message">💬</button></td></tr>
+                <tr><td>Kavya Nair</td><td>Teaching</td><td>School Kits Distribution</td><td>+91 65432 10987</td><td><span class="td-status pending">Pending</span></td><td class="td-actions"><button class="tda-btn confirm" onclick="confirmResponse(this)">✅</button><button class="tda-btn del" onclick="rejectResponse(this)">✕</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ DONATIONS SECTION ══ -->
+    <div id="sec-donations" style="display:none;">
+      <div class="dash-page-header">
+        <div class="dph-left"><h2>Donations Received</h2><p>All monetary contributions to your needs.</p></div>
+        <div style="font-size:1.5rem;font-weight:800;color:#10B981;">Total: ₹3,20,000</div>
+      </div>
+      <div class="dash-panel">
+        <div class="dash-table-wrap">
+          <table class="dash-table">
+            <thead><tr><th>Donor</th><th>Need</th><th>Type</th><th>Amount / Item</th><th>Date</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>Rahul Mehta</td><td>Food Packets</td><td>💰 Money</td><td style="font-weight:700;color:#10B981;">₹1,000</td><td>14 Aug</td><td><span class="td-status confirmed">Confirmed</span></td></tr>
+              <tr><td>Anonymous</td><td>Food Packets</td><td>💰 Money</td><td style="font-weight:700;color:#10B981;">₹5,000</td><td>14 Aug</td><td><span class="td-status confirmed">Confirmed</span></td></tr>
+              <tr><td>Priya S.</td><td>School Kits</td><td>📦 Items</td><td>20 school bags</td><td>13 Aug</td><td><span class="td-status pending">Pending</span></td></tr>
+              <tr><td>Sneha Patil</td><td>School Kits</td><td>💰 Money</td><td style="font-weight:700;color:#10B981;">₹500</td><td>13 Aug</td><td><span class="td-status confirmed">Confirmed</span></td></tr>
+              <tr><td>Vikram Singh</td><td>Clothing Drive</td><td>💰 Money</td><td style="font-weight:700;color:#10B981;">₹2,000</td><td>13 Aug</td><td><span class="td-status pending">Pending</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ VOLUNTEERS SECTION ══ -->
+    <div id="sec-volunteers" style="display:none;">
+      <div class="dash-page-header">
+        <div class="dph-left"><h2>Volunteers</h2><p>People who signed up to help with your needs.</p></div>
+      </div>
+      <div class="dash-stats" style="grid-template-columns:repeat(3,1fr);">
+        <div class="dash-stat-card"><div class="dsc-icon blue">🙋</div><div><div class="dsc-num">38</div><div class="dsc-label">Total Volunteers</div></div></div>
+        <div class="dash-stat-card"><div class="dsc-icon green">✅</div><div><div class="dsc-num">24</div><div class="dsc-label">Confirmed</div></div></div>
+        <div class="dash-stat-card"><div class="dsc-icon amber">⏳</div><div><div class="dsc-num">14</div><div class="dsc-label">Pending Review</div></div></div>
+      </div>
+      <div class="dash-panel">
+        <div class="list-toolbar">
+          <div class="search-box"><span>🔍</span><input type="text" placeholder="Search volunteers…" /></div>
+        </div>
+        <div class="dash-table-wrap">
+          <table class="dash-table">
+            <thead><tr><th>Name</th><th>Skill / Role</th><th>Applied For</th><th>Location</th><th>Phone</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody>
+              <tr><td>Dr. Ananya Singh</td><td>Doctor</td><td>Medical Camp</td><td>Pune, MH</td><td>+91 87654 32109</td><td><span class="td-status active">Confirmed</span></td><td class="td-actions"><button class="tda-btn" title="Message">💬</button></td></tr>
+              <tr><td>Rohan Desai</td><td>Nurse</td><td>Medical Camp</td><td>Nashik, MH</td><td>+91 76543 21098</td><td><span class="td-status active">Confirmed</span></td><td class="td-actions"><button class="tda-btn" title="Message">💬</button></td></tr>
+              <tr><td>Kavya Nair</td><td>Teacher</td><td>Stationery Drive</td><td>Mumbai, MH</td><td>+91 65432 10987</td><td><span class="td-status pending">Pending</span></td><td class="td-actions"><button class="tda-btn confirm" onclick="confirmResponse(this)">✅</button><button class="tda-btn del" onclick="rejectResponse(this)">✕</button></td></tr>
+              <tr><td>Sanjay Mehta</td><td>Logistics</td><td>Food Distribution</td><td>Thane, MH</td><td>+91 54321 09876</td><td><span class="td-status pending">Pending</span></td><td class="td-actions"><button class="tda-btn confirm" onclick="confirmResponse(this)">✅</button><button class="tda-btn del" onclick="rejectResponse(this)">✕</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ PROFILE SECTION ══ -->
+    <div id="sec-profile" style="display:none;">
+      <div class="dash-page-header">
+        <div class="dph-left"><h2>NGO Profile</h2><p>Update your organisation's public information.</p></div>
+      </div>
+      <div class="dash-panel">
+        <div class="panel-header"><h3>Organisation Details</h3><span class="td-status active">✔ Verified</span></div>
+        <div class="panel-body">
+          <form class="dash-form" onsubmit="saveProfile(event)">
+            <div class="form-row-2">
+              <div class="form-group"><label>Organisation Name</label><input class="dash-input" value="Asha Foundation" /></div>
+              <div class="form-group"><label>Registration Number</label><input class="dash-input" value="NGO/2018/MH/00421" /></div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group"><label>Email Address</label><input class="dash-input" type="email" value="contact@ashafoundation.org" /></div>
+              <div class="form-group"><label>Phone</label><input class="dash-input" type="tel" value="+91 22 4567 8901" /></div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group"><label>City</label><input class="dash-input" value="Mumbai" /></div>
+              <div class="form-group"><label>State</label><input class="dash-input" value="Maharashtra" /></div>
+            </div>
+            <div class="form-group"><label>About Your Organisation</label><textarea class="dash-textarea">Asha Foundation has been working towards eliminating hunger and improving education in coastal Maharashtra since 2018. We operate 12 community kitchens and 4 learning centres.</textarea></div>
+            <div class="form-group"><label>Website</label><input class="dash-input" placeholder="https://yourorg.org" /></div>
+            <div style="display:flex;justify-content:flex-end;gap:0.75rem;padding-top:0.5rem;border-top:1px solid #F3F4F6;">
+              <button type="submit" class="btn-primary">💾 Save Changes</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- Toast -->
+<div class="dash-toast" id="dashToast"></div>
+
+<script src="js/dashboard.js"></script>
+</body>
+</html>

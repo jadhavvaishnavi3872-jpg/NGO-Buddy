@@ -26,7 +26,7 @@
 
 ---
 
-## 🔜 Phase 2 – Auth Pages (Frontend Only)
+## ✅ Phase 2 – Auth Pages (Frontend Only)
 **Goal:** Build Login and Register pages for NGOs, Donors, and Volunteers.
 
 **Files:**
@@ -42,7 +42,7 @@
 
 ---
 
-## 🔜 Phase 3 – Dashboard Pages (Frontend Only)
+## ✅ Phase 3 – Dashboard Pages (Frontend Only)
 **Goal:** Build role-based dashboards with static UI.
 
 **Files:**
@@ -60,7 +60,7 @@
 
 ---
 
-## 🔜 Phase 4 – Needs Board (Core Feature, Frontend)
+## ✅ Phase 4 – Needs Board (Core Feature, Frontend)
 **Goal:** The main needs listing page with filters and search.
 
 **Files:**
@@ -76,7 +76,7 @@
 
 ---
 
-## 🔜 Phase 5 – Backend Setup (Node + Express + MongoDB)
+## ✅ Phase 5 – Backend Setup (Node + Express + MongoDB)
 **Goal:** REST API foundation.
 
 **Files:**
@@ -95,7 +95,7 @@
 
 ---
 
-## 🔜 Phase 6 – Backend Models & Full Integration
+## ✅ Phase 6 – Backend Models & Full Integration
 **Goal:** MongoDB models + connect frontend to API.
 
 **Files:**
