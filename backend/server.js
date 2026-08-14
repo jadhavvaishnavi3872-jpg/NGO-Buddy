@@ -1,4 +1,5 @@
 const express    = require('express');
+const path       = require('path');
 const dotenv     = require('dotenv');
 const cors       = require('cors');
 const connectDB  = require('./config/db');
@@ -15,14 +16,20 @@ const app = express();
 // ── Middleware ──
 app.use(cors());
 app.use(express.json());
+app.use(express.static(path.join(__dirname, 'public')));
 
 // ── Routes ──
 app.use('/api/auth',      require('./routes/auth'));
 app.use('/api/needs',     require('./routes/needs'));
 app.use('/api/donations', require('./routes/donations'));
 
+// ── Frontend entry point ──
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, 'public', 'index.html'));
+});
+
 // ── Health check ──
-app.get('/', (req, res) => res.json({ message: 'NGO Buddy API is running 🚀' }));
+app.get('/api/health', (req, res) => res.json({ message: 'NGO Buddy API is running 🚀' }));
 
 // ── Global error handler ──
 app.use(errorHandler);
